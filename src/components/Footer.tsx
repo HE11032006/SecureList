@@ -8,7 +8,7 @@ export function Footer() {
   const goToBrowse = () => navigateTo("/browse");
 
   return (
-    <footer className="mt-24 border-t border-ink-200 bg-white">
+    <footer className="mt-24 border-t border-neutral-200/60 bg-[#fbfaf6]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12">
         <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div className="md:col-span-1">

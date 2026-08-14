@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
 import { Icon } from "../components/Icon";
-import { ChecklistCard } from "../components/ChecklistCard";
 import type { Checklist, Category, ChecklistItem } from "../types";
 import { CATEGORIES } from "../types";
 import { getRelatedChecklists } from "../data";
@@ -25,6 +24,7 @@ function storageKey(cl: Checklist): string {
 export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
   const category = getCategory(checklist.category);
   const related = useMemo(() => getRelatedChecklists(checklist), [checklist]);
+  const [copied, setCopied] = useState(false);
 
   const [checked, setChecked] = useState<Set<number>>(() => {
     try {
@@ -60,177 +60,220 @@ export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
 
   const total = checklist.items.length;
   const done = checked.size;
-  const allDone = done === total;
   const progress = total > 0 ? Math.round((done / total) * 100) : 0;
 
-  // Group items by their `group` field
-  const groups = useMemo(() => {
-    const map = new Map<string, IndexedItem[]>();
-    checklist.items.forEach((item, i) => {
-      const g = item.group ?? "Checklist";
-      if (!map.has(g)) map.set(g, []);
-      map.get(g)!.push({ ...item, idx: i });
-    });
-    return map;
-  }, [checklist]);
+  const handleCopyPlainText = () => {
+    const text = `# ${checklist.title} (${category?.name ?? ""})\n\n${checklist.summary}\n\n${checklist.items
+      .map(
+        (item, i) =>
+          `[${checked.has(i) ? "x" : " "}] ${item.title}\n    ${item.description}`
+      )
+      .join("\n\n")}`;
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   return (
-    <div>
-      {/* Header */}
-      <section className="border-b border-ink-200 bg-gradient-to-b from-ink-50 to-white">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 py-10 sm:py-14">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-1.5 text-sm text-ink-500 mb-6">
-            <button
-              onClick={() => navigateTo("/")}
-              className="hover:text-ink-900 transition-colors"
-            >
-              Home
-            </button>
-            <Icon name="ChevronDown" size={13} className="-rotate-90 text-ink-300" />
-            {category && (
-              <button
-                onClick={() => navigateTo(`/${category.id}`)}
-                className="hover:text-ink-900 transition-colors"
-              >
-                {category.name}
-              </button>
-            )}
-          </div>
-
-          {/* Title */}
+    <div className="min-h-[85vh] py-8 sm:py-12">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Detail Header */}
+        <div className="mb-8">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ink-900 text-white shadow-sm">
-              <Icon name={checklist.icon} size={28} />
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white border border-neutral-200/70 text-neutral-900 shadow-sm mt-1">
+              <Icon name={checklist.icon} size={26} strokeWidth={1.75} />
             </div>
-            <div className="min-w-0">
-              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink-900 leading-tight">
-                {checklist.title}
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900 flex flex-wrap items-baseline gap-2.5">
+                <span>{checklist.title}</span>
                 {category && (
-                  <span className="ml-2 text-base font-normal text-ink-400">
+                  <span className="text-2xl sm:text-3xl font-semibold text-neutral-400">
                     {category.name}
                   </span>
                 )}
               </h1>
+              <p className="mt-3 text-base text-neutral-600 leading-relaxed max-w-2xl">
+                {checklist.summary}
+              </p>
             </div>
           </div>
-
-          {/* Summary */}
-          <p className="mt-5 text-[15px] text-ink-600 leading-relaxed">
-            {checklist.summary}
-          </p>
         </div>
-      </section>
 
-      {/* Checklist body */}
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 py-8">
-        {/* Progress bar */}
-        <div className="sticky top-16 z-30 -mx-4 px-4 py-3 bg-white/80 backdrop-blur-md border-b border-ink-200 mb-6 rounded-b-lg">
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 flex-1 min-w-0">
-              <span className="text-sm font-medium text-ink-900 tabular-nums shrink-0">
-                {done} / {total}
-              </span>
-              <div className="flex-1 h-2 rounded-full bg-ink-200 overflow-hidden min-w-[80px]">
-                <div
-                  className="h-full rounded-full bg-ink-900 transition-all duration-500 ease-out"
-                  style={{ width: `${progress}%` }}
-                />
+        {/* 2-Column Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: Main Checklist Card (Screenshot 2) */}
+          <div className="lg:col-span-8 bg-white rounded-3xl border border-neutral-200/70 p-6 sm:p-8 shadow-sm">
+            {/* Header bar: "0 out of 6" + "Reset" */}
+            <div className="flex items-center justify-between pb-6 mb-6 border-b border-neutral-100">
+              <div className="flex items-center gap-3">
+                <span className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 tabular-nums">
+                  {done} out of {total}
+                </span>
+                {done === total && (
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                    All completed!
+                  </span>
+                )}
               </div>
-              <span className="text-xs text-ink-500 tabular-nums shrink-0">
-                {progress}%
-              </span>
+              {done > 0 && (
+                <button
+                  onClick={reset}
+                  className="rounded-full border border-neutral-300 px-4 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-50 hover:border-neutral-400 transition-colors"
+                >
+                  Reset
+                </button>
+              )}
             </div>
-            {done > 0 && (
-              <button
-                onClick={reset}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 hover:text-ink-900 transition-colors shrink-0"
-              >
-                <Icon name="RotateCcw" size={13} />
-                Reset
-              </button>
-            )}
-          </div>
-          {allDone && (
-            <div className="mt-2 flex items-center gap-2 text-sm font-medium text-emerald-700 animate-fade-in">
-              <Icon name="BadgeCheck" size={16} />
-              All checked — great work!
-            </div>
-          )}
-        </div>
 
-        {/* Checklist groups */}
-        <div className="space-y-8">
-          {[...groups.entries()].map(([groupName, items]) => (
-            <div key={groupName}>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-ink-400 mb-3">
-                {groupName}
-              </h2>
-              <div className="space-y-2">
-                {items.map((item) => {
-                  const idx = item.idx;
-                  const isChecked = checked.has(idx);
-                  return (
-                    <button
-                      key={idx}
-                      onClick={() => toggle(idx)}
-                      className={`group flex w-full items-start gap-3.5 rounded-xl border p-4 text-left transition-all ${
+            {/* Checklist Items */}
+            <div className="divide-y divide-neutral-100">
+              {checklist.items.map((item, idx) => {
+                const isChecked = checked.has(idx);
+                return (
+                  <div
+                    key={idx}
+                    onClick={() => toggle(idx)}
+                    className="group flex items-start gap-4 py-4 first:pt-0 last:pb-0 cursor-pointer select-none"
+                  >
+                    {/* Circle Checkbox */}
+                    <div
+                      className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-all ${
                         isChecked
-                          ? "border-ink-200 bg-ink-50/50"
-                          : "border-ink-200 bg-white hover:border-ink-300 hover:shadow-sm"
+                          ? "border-neutral-900 bg-neutral-900 text-white"
+                          : "border-neutral-400/80 bg-white group-hover:border-neutral-900"
                       }`}
                     >
-                      {/* Checkbox */}
-                      <div
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 transition-all ${
-                          isChecked
-                            ? "border-ink-900 bg-ink-900 text-white animate-check-pop"
-                            : "border-ink-300 text-transparent group-hover:border-ink-400"
+                      {isChecked && <Icon name="Check" size={12} strokeWidth={3} />}
+                    </div>
+
+                    {/* Text content */}
+                    <div className="flex-1 min-w-0">
+                      <h3
+                        className={`text-[15px] font-semibold transition-colors ${
+                          isChecked ? "text-neutral-400 line-through" : "text-neutral-900"
                         }`}
                       >
-                        <Icon name="Check" size={12} strokeWidth={3} />
-                      </div>
-
-                      {/* Content */}
-                      <div className="min-w-0 flex-1">
-                        <h3
-                          className={`text-[14px] font-semibold leading-snug transition-colors ${
-                            isChecked
-                              ? "text-ink-400 line-through"
-                              : "text-ink-900"
-                          }`}
-                        >
-                          {item.title}
-                        </h3>
-                        <p
-                          className={`mt-1 text-[13px] leading-relaxed transition-colors ${
-                            isChecked ? "text-ink-400" : "text-ink-500"
-                          }`}
-                        >
-                          {item.description}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Related checklists */}
-        {related.length > 0 && (
-          <div className="mt-14 pt-10 border-t border-ink-200">
-            <h2 className="text-lg font-semibold tracking-tight text-ink-900 mb-5">
-              Related
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {related.map((cl, i) => (
-                <ChecklistCard key={`${cl.category}-${cl.slug}`} checklist={cl} index={i} />
-              ))}
+                        {item.title}
+                      </h3>
+                      <p
+                        className={`mt-1 text-[13px] leading-relaxed transition-colors ${
+                          isChecked ? "text-neutral-400" : "text-neutral-500"
+                        }`}
+                      >
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        )}
+
+          {/* Right Column: Sidebar Widgets (Screenshot 2) */}
+          <div className="lg:col-span-4 space-y-4">
+            {/* Related Checklists Card */}
+            {related.length > 0 && (
+              <div className="bg-white rounded-2xl border border-neutral-200/70 p-5 shadow-sm">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 mb-4">
+                  Related
+                </h3>
+                <div className="space-y-3">
+                  {related.map((rel) => {
+                    const relCat = getCategory(rel.category);
+                    return (
+                      <div
+                        key={`${rel.category}-${rel.slug}`}
+                        onClick={() => navigateTo(`/${rel.category}/${rel.slug}`)}
+                        className="group flex items-center gap-3 p-2.5 rounded-xl hover:bg-neutral-50 border border-transparent hover:border-neutral-200/60 transition-all cursor-pointer"
+                      >
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700 group-hover:bg-neutral-900 group-hover:text-white transition-colors">
+                          <Icon name={rel.icon} size={16} />
+                        </div>
+                        <div className="min-w-0 flex-1 flex items-baseline gap-1.5 flex-wrap">
+                          <span className="text-sm font-semibold text-neutral-900 group-hover:text-black truncate">
+                            {rel.title}
+                          </span>
+                          {relCat && (
+                            <span className="text-xs text-neutral-400">
+                              {relCat.name}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Export / Tools Card */}
+            <div className="bg-white rounded-2xl border border-neutral-200/70 p-5 shadow-sm">
+              <button
+                onClick={handleCopyPlainText}
+                className="w-full flex items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white hover:bg-neutral-50 py-2.5 px-4 text-sm font-medium text-neutral-800 transition-colors shadow-xs"
+              >
+                <Icon name={copied ? "Check" : "Copy"} size={16} />
+                <span>{copied ? "Copied to clipboard!" : "Copy as plain text"}</span>
+              </button>
+
+              <div className="mt-5">
+                <p className="text-xs text-neutral-400 text-center mb-3">
+                  or for a specific tool
+                </p>
+                <div className="flex items-center justify-center gap-2.5 text-neutral-600">
+                  <button
+                    onClick={handleCopyPlainText}
+                    title="Notion"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-100/80 hover:bg-neutral-200 transition-colors"
+                  >
+                    <Icon name="FileText" size={17} />
+                  </button>
+                  <button
+                    onClick={handleCopyPlainText}
+                    title="GitHub"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-100/80 hover:bg-neutral-200 transition-colors"
+                  >
+                    <Icon name="Code" size={17} />
+                  </button>
+                  <button
+                    onClick={handleCopyPlainText}
+                    title="Slack"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-100/80 hover:bg-neutral-200 transition-colors"
+                  >
+                    <Icon name="MessageSquare" size={17} />
+                  </button>
+                  <button
+                    onClick={handleCopyPlainText}
+                    title="Linear"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-100/80 hover:bg-neutral-200 transition-colors"
+                  >
+                    <Icon name="Layers" size={17} />
+                  </button>
+                  <button
+                    onClick={handleCopyPlainText}
+                    title="Trello"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-neutral-100/80 hover:bg-neutral-200 transition-colors"
+                  >
+                    <Icon name="Columns3" size={17} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Suggest / Contribute Card */}
+            <div
+              onClick={() => {
+                alert("Thank you! Suggestions feature coming soon.");
+              }}
+              className="bg-white rounded-2xl border border-neutral-200/70 p-4 shadow-sm flex items-center gap-3 text-sm font-semibold text-neutral-700 hover:text-neutral-950 hover:border-neutral-300 transition-all cursor-pointer"
+            >
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700">
+                <Icon name="Plus" size={16} strokeWidth={2.5} />
+              </div>
+              <span>Suggest a checklist</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

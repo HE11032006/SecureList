@@ -12,7 +12,8 @@ html {
 body {
   font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-  @apply bg-ink-50 text-ink-900;
+  background-color: #fbfaf6;
+  color: #171717;
 }
 
 .font-serif {
@@ -20,13 +21,13 @@ body {
 }
 
 ::selection {
-  background-color: #1c1917;
-  color: #fff;
+  background-color: #171717;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -34,11 +35,7 @@ body {
 ::-webkit-scrollbar-thumb {
   background: #d6d3d1;
   border-radius: 8px;
-  border: 2px solid transparent;
-  background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #a8a29e;
-  background-clip: content-box;
-  border: 2px solid transparent;
 }

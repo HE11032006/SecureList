@@ -18,26 +18,22 @@ export function ChecklistCard({ checklist, category, index = 0 }: ChecklistCardP
   return (
     <button
       onClick={handleClick}
-      style={{ animationDelay: `${Math.min(index * 40, 400)}ms` }}
-      className="group relative flex items-center gap-3.5 rounded-xl border border-ink-200 bg-white p-4 text-left transition-all duration-200 hover:border-ink-300 hover:shadow-md hover:-translate-y-0.5 animate-fade-in-up opacity-0"
+      style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
+      className="group relative flex items-center gap-4 w-full rounded-2xl bg-white p-4 sm:p-5 text-left border border-neutral-200/60 shadow-[0_2px_8px_rgba(0,0,0,0.03)] transition-all duration-200 hover:shadow-[0_8px_20px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 hover:border-neutral-300 animate-fade-in-up opacity-0"
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-ink-100 text-ink-700 transition-colors group-hover:bg-ink-900 group-hover:text-white">
-        <Icon name={checklist.icon} size={20} />
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100/80 text-neutral-700 transition-colors group-hover:bg-neutral-900 group-hover:text-white">
+        <Icon name={checklist.icon} size={20} strokeWidth={1.75} />
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="text-[14px] font-semibold text-ink-900 leading-snug truncate">
+        <h3 className="text-[15px] font-semibold text-neutral-900 leading-snug tracking-tight truncate">
           {checklist.title}
         </h3>
-        <p className="text-[12px] text-ink-500 mt-0.5 truncate">
-          {checklist.items.length} item{checklist.items.length !== 1 ? "s" : ""}
-          {category ? ` · ${category.name}` : ""}
-        </p>
+        {category && (
+          <p className="text-[12px] text-neutral-400 mt-0.5 truncate">
+            {category.name}
+          </p>
+        )}
       </div>
-      <Icon
-        name="ArrowRight"
-        size={16}
-        className="text-ink-300 transition-all group-hover:text-ink-700 group-hover:translate-x-0.5 shrink-0"
-      />
     </button>
   );
 }

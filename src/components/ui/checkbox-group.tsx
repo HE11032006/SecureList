@@ -338,7 +338,7 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
         onKeyDown={(e) => {
           if (e.key === " " || e.key === "Enter") { e.preventDefault(); onToggle(); }
         }}
-        className={cn(`relative z-10 flex items-center gap-2.5 ${shape.item} px-3 py-2 cursor-pointer outline-none`, className)}
+        className={cn(`relative z-10 flex items-center gap-3.5 ${shape.item} px-4 py-3.5 cursor-pointer outline-none`, className)}
         {...props}
       >
         <CheckboxPrimitive.Root
@@ -346,17 +346,17 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
           onCheckedChange={() => onToggle()}
           tabIndex={-1}
           aria-hidden
-          className="relative w-[18px] h-[18px] shrink-0 appearance-none bg-transparent p-0 border-0 outline-none cursor-pointer"
+          className="relative w-[22px] h-[22px] shrink-0 appearance-none bg-transparent p-0 border-0 outline-none cursor-pointer"
           onClick={(e) => e.stopPropagation()}
         >
           <div className={cn(
-            "absolute inset-0 rounded-[5px] border-solid transition-all duration-80",
+            "absolute inset-0 rounded-[6px] border-solid transition-all duration-80",
             checked ? "border-[1.5px] border-transparent" : isActive ? "border-[1.5px] border-neutral-400 dark:border-neutral-500" : "border-[1.5px] border-border"
           )} />
           <AnimatePresence>
             {checked && (
               <CheckboxPrimitive.Indicator forceMount asChild>
-                <motion.svg width={18} height={18} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="absolute inset-0 text-foreground" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
+                <motion.svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="absolute inset-0 text-foreground" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
                   <motion.path
                     d="M6 12L10 16L18 8"
                     initial={{ pathLength: skipAnimation ? 1 : 0 }}
@@ -369,7 +369,7 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
           </AnimatePresence>
         </CheckboxPrimitive.Root>
 
-        <span className="inline-grid text-[13px]">
+        <span className="inline-grid text-[15px]">
           <span className="col-start-1 row-start-1 invisible" style={{ fontVariationSettings: fontWeights.semibold }} aria-hidden="true">{label}</span>
           <span
             className={cn("col-start-1 row-start-1 transition-[color,font-variation-settings] duration-80", checked || isActive ? "text-foreground" : "text-muted-foreground")}
