@@ -4,24 +4,30 @@ import { CategorySection } from "../components/CategorySection";
 import { CATEGORIES } from "../types";
 import { checklistsByCategory, allChecklists } from "../data";
 import { navigateTo } from "../router";
+import { CheckboxGroup, CheckboxItem } from "../components/ui/checkbox-group";
 
 export function HomePage() {
   const totalCount = allChecklists.length;
   const goToBrowse = () => navigateTo("/browse");
 
-  const [demoItems, setDemoItems] = useState([
-    { id: 1, title: "Enable SSL/TLS (HTTPS)", checked: true, score: 25 },
-    { id: 2, title: "GDPR Cookie Consent Banner", checked: false, score: 25 },
-    { id: 3, title: "Secure Password Hashing (bcrypt)", checked: true, score: 25 },
-    { id: 4, title: "Mentions Légales (Publisher Info)", checked: false, score: 25 },
-  ]);
+  const [checkedIndices, setCheckedIndices] = useState<Set<number>>(new Set([0, 2]));
 
-  const demoScore = demoItems.reduce((acc, item) => acc + (item.checked ? item.score : 0), 0);
+  const demoItems = [
+    { title: "Enable SSL/TLS Certificate (HTTPS)", score: 25 },
+    { title: "GDPR Cookie Consent Banner", score: 25 },
+    { title: "Secure Password Hashing (bcrypt)", score: 25 },
+    { title: "Mentions Légales & Privacy Policy", score: 25 },
+  ];
 
-  const toggleDemoItem = (id: number) => {
-    setDemoItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, checked: !item.checked } : item))
-    );
+  const demoScore = Array.from(checkedIndices).reduce((acc, idx) => acc + (demoItems[idx]?.score ?? 0), 0);
+
+  const toggleDemoItem = (index: number) => {
+    setCheckedIndices((prev) => {
+      const next = new Set(prev);
+      if (next.has(index)) next.delete(index);
+      else next.add(index);
+      return next;
+    });
   };
 
   return (
@@ -115,7 +121,7 @@ export function HomePage() {
                   <div className="flex items-center justify-between text-xs text-ink-500 mb-1.5">
                     <span>Audit Progress</span>
                     <span className="tabular-nums font-medium">
-                      {demoItems.filter((i) => i.checked).length} / {demoItems.length} passed
+                      {checkedIndices.size} / {demoItems.length} passed
                     </span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-ink-100 overflow-hidden">
@@ -126,37 +132,19 @@ export function HomePage() {
                   </div>
                 </div>
 
-                {/* Checklist items */}
-                <div className="space-y-2 relative z-10">
-                  {demoItems.map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => toggleDemoItem(item.id)}
-                      className={`group flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all duration-200 ${
-                        item.checked
-                          ? "border-emerald-200 bg-emerald-50/30"
-                          : "border-ink-200 bg-white hover:border-ink-300 hover:shadow-sm"
-                      }`}
-                    >
-                      {/* Custom Checkbox */}
-                      <div
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border-2 transition-all ${
-                          item.checked
-                            ? "border-emerald-600 bg-emerald-600 text-white animate-check-pop"
-                            : "border-ink-300 text-transparent group-hover:border-ink-400"
-                        }`}
-                      >
-                        <Icon name="Check" size={10} strokeWidth={3} />
-                      </div>
-                      <span
-                        className={`text-xs font-medium transition-colors ${
-                          item.checked ? "text-ink-400 line-through" : "text-ink-800"
-                        }`}
-                      >
-                        {item.title}
-                      </span>
-                    </button>
-                  ))}
+                {/* Checklist items with framer-motion CheckboxGroup */}
+                <div className="relative z-10 flex justify-center">
+                  <CheckboxGroup checkedIndices={checkedIndices} className="w-full">
+                    {demoItems.map((item, i) => (
+                      <CheckboxItem
+                        key={item.title}
+                        label={item.title}
+                        index={i}
+                        checked={checkedIndices.has(i)}
+                        onToggle={() => toggleDemoItem(i)}
+                      />
+                    ))}
+                  </CheckboxGroup>
                 </div>
               </div>
             </div>
