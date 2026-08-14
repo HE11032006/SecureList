@@ -97,6 +97,11 @@ import {
   Check,
   RotateCcw,
   ExternalLink,
+  Figma,
+  Code,
+  Layers,
+  Plus,
+  Copy,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -199,6 +204,11 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Check,
   RotateCcw,
   ExternalLink,
+  Figma,
+  Code,
+  Layers,
+  Plus,
+  Copy,
 };
 
 interface IconProps {
