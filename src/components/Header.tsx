@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 import { CATEGORIES } from "../types";
 import { navigateTo } from "../router";
@@ -57,13 +58,13 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
           {/* Logo */}
           <button
             onClick={goHome}
-            className="flex items-center gap-2.5 group shrink-0"
+            className="flex items-center gap-2 group shrink-0"
             aria-label="SecureList home"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#241d18] text-[#fdfcf9] transition-transform group-hover:scale-105 group-active:scale-95 shadow-sm">
-              <Icon name="Shield" size={18} strokeWidth={2.25} />
+            <div className="flex h-8 w-8 items-center justify-center text-[#241d18] transition-transform group-hover:scale-110 group-active:scale-95">
+              <Logo size={22} className="text-[#241d18]" />
             </div>
-            <span className="text-[16px] font-bold tracking-tight text-[#241d18]">
+            <span className="text-[17px] font-bold tracking-tight text-[#241d18]">
               SecureList
             </span>
           </button>

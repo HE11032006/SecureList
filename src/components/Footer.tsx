@@ -1,3 +1,4 @@
+import { Logo } from "./Logo";
 import { Icon } from "./Icon";
 import { CATEGORIES } from "../types";
 import { checklistsByCategory } from "../data";
@@ -18,10 +19,10 @@ export function Footer() {
           <div>
             <button
               onClick={goHome}
-              className="flex items-center gap-2.5 group text-left"
+              className="flex items-center gap-2 group text-left"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#241d18] text-[#fdfcf9] transition-transform group-hover:scale-105 shadow-sm">
-                <Icon name="Shield" size={18} strokeWidth={2.25} />
+              <div className="flex h-8 w-8 items-center justify-center text-[#241d18] transition-transform group-hover:scale-110">
+                <Logo size={24} className="text-[#241d18]" />
               </div>
               <span className="text-[18px] font-bold tracking-tight text-[#241d18]">
                 SecureList
