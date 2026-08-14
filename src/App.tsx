@@ -64,7 +64,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbfaf6] text-neutral-900 selection:bg-neutral-900 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#faf8f4] text-[#241d18] selection:bg-[#241d18] selection:text-[#fdfcf9]">
       <Header searchQuery={searchQuery} onSearch={setSearchQuery} />
       <main className="flex-grow">{renderContent()}</main>
       <Footer />

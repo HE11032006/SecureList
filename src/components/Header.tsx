@@ -44,19 +44,12 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
     setMobileMenuOpen(false);
   };
 
-  const goToChecklist = (category: string, slug: string) => {
-    onSearch("");
-    navigateTo(`/${category}/${slug}`);
-    setActiveMenu(null);
-    setMobileMenuOpen(false);
-  };
-
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-200 ${
         scrolled
-          ? "bg-[#fbfaf6]/90 backdrop-blur-md border-b border-neutral-200/60 shadow-sm"
-          : "bg-[#fbfaf6] border-b border-transparent"
+          ? "bg-[#faf8f4]/95 backdrop-blur-md border-b border-[#e8e2d8] shadow-[0_2px_12px_rgba(35,28,22,0.04)]"
+          : "bg-[#faf8f4] border-b border-transparent"
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -67,10 +60,10 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
             className="flex items-center gap-2.5 group shrink-0"
             aria-label="SecureList home"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-white transition-transform group-hover:scale-105 group-active:scale-95 shadow-sm">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#241d18] text-[#fdfcf9] transition-transform group-hover:scale-105 group-active:scale-95 shadow-sm">
               <Icon name="Shield" size={18} strokeWidth={2.25} />
             </div>
-            <span className="text-[16px] font-bold tracking-tight text-neutral-900">
+            <span className="text-[16px] font-bold tracking-tight text-[#241d18]">
               SecureList
             </span>
           </button>
@@ -80,20 +73,20 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
             <Menu setActive={setActiveMenu} className="bg-transparent">
               <button
                 onClick={goHome}
-                className="text-[14px] font-medium text-neutral-700 hover:text-neutral-950 transition-colors px-2 py-1"
+                className="text-[14px] font-medium text-[#4a3c32] hover:text-[#18120e] transition-colors px-2 py-1"
               >
                 Home
               </button>
 
               <MenuItem setActive={setActiveMenu} active={activeMenu} item="Browse">
-                <div className="w-[520px] p-2">
-                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-100">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                <div className="w-[520px] p-2 bg-white">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#f0ebe1]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#948578]">
                       Explore Categories
                     </span>
                     <button
                       onClick={goToBrowse}
-                      className="text-xs font-medium text-neutral-900 hover:underline flex items-center gap-1"
+                      className="text-xs font-semibold text-[#241d18] hover:text-[#804221] flex items-center gap-1 transition-colors"
                     >
                       Browse all checklists <Icon name="ArrowRight" size={12} />
                     </button>
@@ -102,27 +95,26 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                   <div className="grid grid-cols-2 gap-2">
                     {CATEGORIES.map((cat) => {
                       const count = (checklistsByCategory[cat.id] ?? []).length;
-                      const topItems = (checklistsByCategory[cat.id] ?? []).slice(0, 2);
                       return (
                         <div
                           key={cat.id}
                           onClick={() => goToCategory(cat.id)}
-                          className="group/item flex flex-col p-3 rounded-xl hover:bg-neutral-50 border border-transparent hover:border-neutral-200/60 transition-all cursor-pointer text-left"
+                          className="group/item flex flex-col p-3 rounded-xl hover:bg-[#faf7f2] border border-transparent hover:border-[#e8e2d8] transition-all cursor-pointer text-left"
                         >
                           <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-neutral-100 text-neutral-800 group-hover/item:bg-neutral-900 group-hover/item:text-white transition-colors">
+                            <div className="flex items-center gap-2.5">
+                              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#f0ebe1] text-[#382d25] group-hover/item:bg-[#241d18] group-hover/item:text-[#fdfcf9] transition-colors">
                                 <Icon name={cat.icon} size={15} />
                               </div>
-                              <span className="text-sm font-semibold text-neutral-900">
+                              <span className="text-sm font-semibold text-[#241d18]">
                                 {cat.name}
                               </span>
                             </div>
-                            <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600">
+                            <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#ebe5da] text-[#4a3c32]">
                               {count}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-neutral-500 line-clamp-1">
+                          <p className="mt-1 text-xs text-[#63564d] line-clamp-1">
                             {cat.tagline}
                           </p>
                         </div>
@@ -143,7 +135,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                     <Icon
                       name="Search"
                       size={15}
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#948578] pointer-events-none"
                     />
                     <input
                       type="text"
@@ -156,12 +148,12 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                       }}
                       autoFocus
                       placeholder="Search checklists..."
-                      className="w-full rounded-full border border-neutral-300 bg-white py-2 pl-9 pr-8 text-sm text-neutral-900 placeholder:text-neutral-400 outline-none transition-all focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/5 shadow-sm"
+                      className="w-full rounded-full border border-[#d8d0c4] bg-white py-2 pl-9 pr-8 text-sm text-[#241d18] placeholder:text-[#948578] outline-none transition-all focus:border-[#241d18] focus:ring-2 focus:ring-[#241d18]/5 shadow-sm"
                     />
                     {searchQuery && (
                       <button
                         onClick={() => onSearch("")}
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#948578] hover:text-[#241d18]"
                       >
                         <Icon name="X" size={14} />
                       </button>
@@ -169,7 +161,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                   </div>
                   <button
                     onClick={() => setSearchOpen(false)}
-                    className="text-xs font-medium text-neutral-500 hover:text-neutral-900 px-2 py-1 rounded-lg"
+                    className="text-xs font-medium text-[#63564d] hover:text-[#241d18] px-2 py-1 rounded-lg"
                   >
                     Cancel
                   </button>
@@ -182,9 +174,9 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                       navigateTo("/browse");
                     }
                   }}
-                  className="inline-flex items-center gap-2 rounded-full border border-neutral-200/80 bg-white/80 hover:bg-white px-4 py-2 text-sm font-medium text-neutral-700 transition-all hover:border-neutral-400 hover:shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#e4ded4] bg-white/90 hover:bg-white px-4 py-2 text-sm font-medium text-[#382d25] transition-all hover:border-[#b8aca0] hover:shadow-xs"
                 >
-                  <Icon name="Search" size={15} className="text-neutral-500" />
+                  <Icon name="Search" size={15} className="text-[#63564d]" />
                   <span>Search</span>
                 </button>
               )}
@@ -193,7 +185,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
             {/* Mobile menu toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-200/50 transition-colors"
+              className="md:hidden flex h-9 w-9 items-center justify-center rounded-lg text-[#382d25] hover:bg-[#ebe5da] transition-colors"
               aria-label="Toggle menu"
             >
               <Icon name={mobileMenuOpen ? "X" : "Menu"} size={20} />
@@ -203,41 +195,41 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
 
         {/* Mobile menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-neutral-200 bg-[#fbfaf6] py-4 animate-fade-in">
+          <div className="md:hidden border-t border-[#e8e2d8] bg-[#faf8f4] py-4 animate-fade-in">
             <nav className="flex flex-col gap-1.5">
               <button
                 onClick={goHome}
-                className="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-neutral-200/50 rounded-xl transition-colors text-left"
+                className="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-[#241d18] hover:bg-[#ebe5da] rounded-xl transition-colors text-left"
               >
                 <Icon name="Home" size={18} />
                 Home
               </button>
               <button
                 onClick={goToBrowse}
-                className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-neutral-900 hover:bg-neutral-200/50 rounded-xl transition-colors text-left"
+                className="flex items-center justify-between px-3 py-2 text-sm font-semibold text-[#241d18] hover:bg-[#ebe5da] rounded-xl transition-colors text-left"
               >
                 <span className="flex items-center gap-3">
                   <Icon name="Grid3x3" size={18} />
                   Browse all
                 </span>
-                <Icon name="ArrowRight" size={15} className="text-neutral-400" />
+                <Icon name="ArrowRight" size={15} className="text-[#948578]" />
               </button>
 
-              <div className="pt-2 mt-2 border-t border-neutral-200/60">
-                <p className="px-3 text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2">
+              <div className="pt-2 mt-2 border-t border-[#e8e2d8]">
+                <p className="px-3 text-xs font-semibold text-[#948578] uppercase tracking-wider mb-2">
                   Categories
                 </p>
                 {CATEGORIES.map((cat) => (
                   <button
                     key={cat.id}
                     onClick={() => goToCategory(cat.id)}
-                    className="flex items-center justify-between w-full px-3 py-2 text-sm font-medium text-neutral-700 hover:bg-neutral-200/50 rounded-xl transition-colors text-left"
+                    className="flex items-center justify-between w-full px-3 py-2 text-sm font-medium text-[#4a3c32] hover:bg-[#ebe5da] rounded-xl transition-colors text-left"
                   >
                     <span className="flex items-center gap-3">
-                      <Icon name={cat.icon} size={17} className="text-neutral-500" />
+                      <Icon name={cat.icon} size={17} className="text-[#63564d]" />
                       {cat.name}
                     </span>
-                    <span className="text-xs text-neutral-400">
+                    <span className="text-xs text-[#948578]">
                       {(checklistsByCategory[cat.id] ?? []).length}
                     </span>
                   </button>

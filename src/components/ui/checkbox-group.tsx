@@ -251,7 +251,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
               return (
                 <motion.div
                   key={`group-${group.id}`}
-                  className={`absolute ${shape.mergedBg} bg-neutral-200/50 dark:bg-neutral-800/40 pointer-events-none`}
+                  className={`absolute ${shape.mergedBg} bg-[#ece5da]/80 pointer-events-none`}
                   initial={false}
                   animate={{ top: mergedTop, left: mergedLeft, width: mergedWidth, height: mergedHeight, opacity: isHoveringOther ? 0.8 : 1 }}
                   exit={{ opacity: 0, transition: { duration: 0.12 } }}
@@ -266,7 +266,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
             {activeRect && (
               <motion.div
                 key={sessionRef.current}
-                className={`absolute ${shape.bg} bg-neutral-200/40 dark:bg-neutral-800/25 pointer-events-none`}
+                className={`absolute ${shape.bg} bg-[#f0ebe1]/70 pointer-events-none`}
                 initial={{ opacity: 0, top: activeRect.top, left: activeRect.left, width: activeRect.width, height: activeRect.height }}
                 animate={{ opacity: 1, top: activeRect.top, left: activeRect.left, width: activeRect.width, height: activeRect.height }}
                 exit={{ opacity: 0, transition: { duration: 0.06 } }}
@@ -279,7 +279,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
           <AnimatePresence>
             {focusRect && (
               <motion.div
-                className={`absolute ${shape.focusRing} pointer-events-none z-20 border border-[#6B97FF]`}
+                className={`absolute ${shape.focusRing} pointer-events-none z-20 border border-[#241d18]`}
                 initial={false}
                 animate={{ left: focusRect.left - 2, top: focusRect.top - 2, width: focusRect.width + 4, height: focusRect.height + 4 }}
                 exit={{ opacity: 0, transition: { duration: 0.06 } }}
@@ -351,12 +351,12 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
         >
           <div className={cn(
             "absolute inset-0 rounded-[6px] border-solid transition-all duration-80",
-            checked ? "border-[1.5px] border-transparent" : isActive ? "border-[1.5px] border-neutral-400 dark:border-neutral-500" : "border-[1.5px] border-border"
+            checked ? "border-[1.5px] border-transparent" : isActive ? "border-[1.5px] border-[#241d18]" : "border-[1.5px] border-[#a89c90]"
           )} />
           <AnimatePresence>
             {checked && (
               <CheckboxPrimitive.Indicator forceMount asChild>
-                <motion.svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="absolute inset-0 text-foreground" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
+                <motion.svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" className="absolute inset-0 text-[#241d18]" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 1 }}>
                   <motion.path
                     d="M6 12L10 16L18 8"
                     initial={{ pathLength: skipAnimation ? 1 : 0 }}
@@ -372,7 +372,7 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
         <span className="inline-grid text-[15px]">
           <span className="col-start-1 row-start-1 invisible" style={{ fontVariationSettings: fontWeights.semibold }} aria-hidden="true">{label}</span>
           <span
-            className={cn("col-start-1 row-start-1 transition-[color,font-variation-settings] duration-80", checked || isActive ? "text-foreground" : "text-muted-foreground")}
+            className={cn("col-start-1 row-start-1 transition-[color,font-variation-settings] duration-80", checked || isActive ? "text-[#241d18]" : "text-[#5e5147]")}
             style={{ fontVariationSettings: checked ? fontWeights.semibold : fontWeights.normal }}
           >
             {label}

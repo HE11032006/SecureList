@@ -55,14 +55,14 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
                 onClick={() => setActiveCategory(tab.id)}
                 className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-all ${
                   isActive
-                    ? "bg-[#232323] text-white shadow-sm"
-                    : "bg-[#eae6dc] text-neutral-800 hover:bg-[#ded8cc]"
+                    ? "bg-[#241d18] text-[#fdfcf9] shadow-sm"
+                    : "bg-[#eae3d8] text-[#382d25] hover:bg-[#ded6c8]"
                 }`}
               >
                 <span>{tab.name}</span>
                 <span
                   className={`text-xs tabular-nums ${
-                    isActive ? "text-neutral-300" : "text-neutral-500"
+                    isActive ? "text-[#d8cfc4]" : "text-[#7a6b5f]"
                   }`}
                 >
                   {tab.count}
@@ -75,10 +75,10 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
         {/* Title + Search Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-900">
+            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#241d18]">
               {currentTitle}
             </h1>
-            <p className="mt-1 text-sm text-neutral-500">
+            <p className="mt-1 text-sm text-[#63564d]">
               {filtered.length} checklist{filtered.length !== 1 ? "s" : ""} available
               {q && ` for "${searchQuery}"`}
             </p>
@@ -89,19 +89,19 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
             <Icon
               name="Search"
               size={16}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 pointer-events-none"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8a7b6f] pointer-events-none"
             />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => onSearch(e.target.value)}
               placeholder="Search checklists..."
-              className="w-full rounded-2xl border border-neutral-200/80 bg-[#eae6dc]/60 hover:bg-[#eae6dc]/90 focus:bg-white py-2.5 pl-11 pr-10 text-sm text-neutral-900 placeholder:text-neutral-500 outline-none transition-all focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/5 shadow-sm"
+              className="w-full rounded-2xl border border-[#d8cfc2] bg-[#eae3d8]/60 hover:bg-[#eae3d8]/90 focus:bg-white py-2.5 pl-11 pr-10 text-sm text-[#241d18] placeholder:text-[#8a7b6f] outline-none transition-all focus:border-[#241d18] focus:ring-2 focus:ring-[#241d18]/5 shadow-sm"
             />
             {searchQuery && (
               <button
                 onClick={() => onSearch("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8a7b6f] hover:text-[#241d18]"
               >
                 <Icon name="X" size={14} />
               </button>
@@ -121,14 +121,14 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white/60 rounded-3xl border border-neutral-200/60 p-8">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eae6dc] text-neutral-600">
+          <div className="text-center py-20 bg-white/70 rounded-3xl border border-[#e8e2d8] p-8">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eae3d8] text-[#382d25]">
               <Icon name="Search" size={24} />
             </div>
-            <h3 className="mt-4 text-lg font-semibold text-neutral-900">
+            <h3 className="mt-4 text-lg font-semibold text-[#241d18]">
               No checklists found
             </h3>
-            <p className="mt-1 text-sm text-neutral-500 max-w-sm mx-auto">
+            <p className="mt-1 text-sm text-[#63564d] max-w-sm mx-auto">
               Try a different keyword or browse another category.
             </p>
             <button
@@ -136,7 +136,7 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
                 onSearch("");
                 setActiveCategory("all");
               }}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#232323] px-5 py-2 text-sm font-medium text-white transition-all hover:bg-neutral-800"
+              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#241d18] px-5 py-2 text-sm font-medium text-[#fdfcf9] transition-all hover:bg-[#1a1410]"
             >
               <Icon name="RotateCcw" size={14} />
               Reset filters
