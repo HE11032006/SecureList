@@ -102,6 +102,19 @@ import {
   Layers,
   Plus,
   Copy,
+  ShieldAlert,
+  Building2,
+  Scale,
+  Cloud,
+  GitBranch,
+  Radar,
+  Clock,
+  Monitor,
+  Container,
+  Cpu,
+  HardDrive,
+  AlertTriangle,
+  Home,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -209,6 +222,19 @@ const ICON_MAP: Record<string, LucideIcon> = {
   Layers,
   Plus,
   Copy,
+  ShieldAlert,
+  Building2,
+  Scale,
+  Cloud,
+  GitBranch,
+  Radar,
+  Clock,
+  Monitor,
+  Container,
+  Cpu,
+  HardDrive,
+  AlertTriangle,
+  Home,
 };
 
 interface IconProps {

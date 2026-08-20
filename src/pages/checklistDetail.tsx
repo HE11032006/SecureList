@@ -157,6 +157,12 @@ export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
                       >
                         {item.description}
                       </p>
+                      {item.tip && !isChecked && (
+                        <p className="mt-1.5 flex items-start gap-1.5 text-[12.5px] leading-relaxed text-[#92400e]">
+                          <Icon name="Clock" size={13} className="mt-0.5 shrink-0" />
+                          <span>{item.tip}</span>
+                        </p>
+                      )}
                     </div>
                   </div>
                 );

@@ -16,10 +16,10 @@ export function HomePage() {
     { title: "Enable SSL/TLS Certificate (HTTPS)", score: 14 },
     { title: "GDPR Cookie Consent Banner", score: 14 },
     { title: "Secure Password Hashing (bcrypt)", score: 14 },
-    { title: "Mentions Légales & Privacy Policy", score: 14 },
+    { title: "Privacy Policy & Terms of Service", score: 14 },
     { title: "SQL Injection & XSS Protection", score: 15 },
     { title: "Two-Factor Authentication (2FA)", score: 15 },
-    { title: "Accessible Images (alt text, WCAG 2.1)", score: 14 },
+    { title: "Centralized Security Logging", score: 14 },
   ];
 
   const toggleDemoItem = (index: number) => {
@@ -59,8 +59,8 @@ export function HomePage() {
                 className="mx-auto lg:mx-0 mt-5 max-w-xl text-base sm:text-lg text-[#63564d] leading-relaxed animate-fade-in-up opacity-0"
                 style={{ animationDelay: "120ms" }}
               >
-                Interactive checklists to audit GDPR compliance, cookie banners,
-                and security standards across websites, web apps, and mobile apps.
+                Interactive checklists to audit security hardening, GDPR compliance,
+                and digital governance before you ship to production.
               </p>
 
               <div
@@ -75,11 +75,11 @@ export function HomePage() {
                   <Icon name="ArrowRight" size={16} />
                 </button>
                 <button
-                  onClick={() => navigateTo("/website")}
+                  onClick={() => navigateTo("/identite-acces")}
                   className="inline-flex items-center gap-2 rounded-full border border-[#d8cfc2] bg-white px-6 py-3 text-sm font-semibold text-[#382d25] transition-all hover:border-[#a89a8c] hover:bg-[#faf7f2] active:scale-[0.98]"
                 >
-                  <Icon name="Globe" size={16} />
-                  Start with websites
+                  <Icon name="KeyRound" size={16} />
+                  Start with identity & access
                 </button>
               </div>
             </div>

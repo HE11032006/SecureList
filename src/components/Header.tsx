@@ -80,10 +80,10 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
               </button>
 
               <MenuItem setActive={setActiveMenu} active={activeMenu} item="Browse">
-                <div className="w-[520px] p-2 bg-white">
-                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#f0ebe1]">
+                <div className="w-[680px] max-h-[480px] overflow-y-auto p-2 bg-white">
+                  <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#f0ebe1] sticky top-0 bg-white z-10">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#948578]">
-                      Explore Categories
+                      Security & Compliance
                     </span>
                     <button
                       onClick={goToBrowse}
@@ -93,7 +93,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-3 gap-2">
                     {CATEGORIES.map((cat) => {
                       const count = (checklistsByCategory[cat.id] ?? []).length;
                       return (

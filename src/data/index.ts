@@ -1,24 +1,54 @@
 import type { Checklist } from "../types";
-import { websiteChecklists } from "./website";
-import { webAppChecklists } from "./webApp";
-import { mobileChecklists } from "./mobile";
-import { designSystemChecklists } from "./designSystem";
-import { flowsChecklists } from "./flows";
+import { identiteAccesChecklists } from "./identite-acces";
+import { securiteWebChecklists } from "./securite-web";
+import { securiteApiChecklists } from "./securite-api";
+import { securiteMobileChecklists } from "./securite-mobile";
+import { securiteDesktopChecklists } from "./securite-desktop";
+import { cloudChecklists } from "./cloud";
+import { conteneursK8sChecklists } from "./conteneurs-k8s";
+import { iotFirmwareChecklists } from "./iot-firmware";
+import { detectionLoggingChecklists } from "./detection-logging";
+import { sauvegardeRepriseChecklists } from "./sauvegarde-reprise";
+import { reponseIncidentsChecklists } from "./reponse-incidents";
+import { devsecopsChecklists } from "./devsecops";
+import { gouvernanceChecklists } from "./gouvernance";
+import { conformiteChecklists } from "./conformite";
+import { detectionAvanceeChecklists } from "./detection-avancee";
 
 export const allChecklists: Checklist[] = [
-  ...websiteChecklists,
-  ...webAppChecklists,
-  ...mobileChecklists,
-  ...designSystemChecklists,
-  ...flowsChecklists,
+  ...identiteAccesChecklists,
+  ...securiteWebChecklists,
+  ...securiteApiChecklists,
+  ...securiteMobileChecklists,
+  ...securiteDesktopChecklists,
+  ...cloudChecklists,
+  ...conteneursK8sChecklists,
+  ...iotFirmwareChecklists,
+  ...detectionLoggingChecklists,
+  ...sauvegardeRepriseChecklists,
+  ...reponseIncidentsChecklists,
+  ...devsecopsChecklists,
+  ...gouvernanceChecklists,
+  ...conformiteChecklists,
+  ...detectionAvanceeChecklists,
 ];
 
 export const checklistsByCategory: Record<string, Checklist[]> = {
-  website: websiteChecklists,
-  "web-app": webAppChecklists,
-  mobile: mobileChecklists,
-  "design-system": designSystemChecklists,
-  flows: flowsChecklists,
+  "identite-acces": identiteAccesChecklists,
+  "securite-web": securiteWebChecklists,
+  "securite-api": securiteApiChecklists,
+  "securite-mobile": securiteMobileChecklists,
+  "securite-desktop": securiteDesktopChecklists,
+  cloud: cloudChecklists,
+  "conteneurs-k8s": conteneursK8sChecklists,
+  "iot-firmware": iotFirmwareChecklists,
+  "detection-logging": detectionLoggingChecklists,
+  "sauvegarde-reprise": sauvegardeRepriseChecklists,
+  "reponse-incidents": reponseIncidentsChecklists,
+  devsecops: devsecopsChecklists,
+  gouvernance: gouvernanceChecklists,
+  conformite: conformiteChecklists,
+  "detection-avancee": detectionAvanceeChecklists,
 };
 
 export function getChecklist(
