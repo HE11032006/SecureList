@@ -3,8 +3,8 @@ import { Icon } from "../components/Icon";
 import { ChecklistCard } from "../components/ChecklistCard";
 import type { Category, Checklist } from "../types";
 import { CATEGORIES } from "../types";
-import { checklistsByCategory } from "../data";
 import { navigateTo } from "../router";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface CategoryPageProps {
   category: Category;
@@ -13,6 +13,7 @@ interface CategoryPageProps {
 
 export function CategoryPage({ category, checklists }: CategoryPageProps) {
   const [search, setSearch] = useState("");
+  const { t, categoryLabel, checklistsByCategory } = useLanguage();
 
   const q = search.trim().toLowerCase();
   const filtered = checklists.filter(
@@ -36,11 +37,12 @@ export function CategoryPage({ category, checklists }: CategoryPageProps) {
             onClick={() => navigateTo("/browse")}
             className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium bg-[#eae3d8] text-[#382d25] hover:bg-[#ded6c8] transition-colors"
           >
-            All
+            {t("all")}
           </button>
           {CATEGORIES.map((cat) => {
             const isActive = category.id === cat.id;
             const count = (checklistsByCategory[cat.id] ?? []).length;
+            const label = categoryLabel(cat.id);
             return (
               <button
                 key={cat.id}
@@ -51,7 +53,7 @@ export function CategoryPage({ category, checklists }: CategoryPageProps) {
                     : "bg-[#eae3d8] text-[#382d25] hover:bg-[#ded6c8]"
                 }`}
               >
-                <span>{cat.name}</span>
+                <span>{label.name}</span>
                 <span
                   className={`text-xs tabular-nums ${
                     isActive ? "text-[#d8cfc4]" : "text-[#7a6b5f]"
@@ -86,7 +88,7 @@ export function CategoryPage({ category, checklists }: CategoryPageProps) {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Search ${category.name.toLowerCase()}...`}
+              placeholder={`${t("search")} ${category.name.toLowerCase()}...`}
               className="w-full rounded-2xl border border-[#d8cfc2] bg-[#eae3d8]/60 hover:bg-[#eae3d8]/90 focus:bg-white py-2.5 pl-11 pr-10 text-sm text-[#241d18] placeholder:text-[#8a7b6f] outline-none transition-all focus:border-[#241d18] focus:ring-2 focus:ring-[#241d18]/5 shadow-sm"
             />
             {search && (
@@ -115,16 +117,16 @@ export function CategoryPage({ category, checklists }: CategoryPageProps) {
         ) : (
           <div className="text-center py-20 bg-white/70 rounded-3xl border border-[#e8e2d8] p-8">
             <h3 className="text-lg font-semibold text-[#241d18]">
-              No results found
+              {t("noResultsFound")}
             </h3>
             <p className="mt-1 text-sm text-[#63564d]">
-              No checklist matches "{search}".
+              {t("noResultsDesc")}
             </p>
             <button
               onClick={() => setSearch("")}
               className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#241d18] px-5 py-2 text-sm font-medium text-[#fdfcf9]"
             >
-              Clear search
+              {t("clearSearch")}
             </button>
           </div>
         )}

@@ -1,6 +1,8 @@
 import { Icon } from "./Icon";
 import type { Checklist, Category } from "../types";
 import { navigateTo } from "../router";
+import { getChecklistTags } from "../data/tags";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface ChecklistCardProps {
   checklist: Checklist;
@@ -9,7 +11,9 @@ interface ChecklistCardProps {
 }
 
 export function ChecklistCard({ checklist, category, index = 0 }: ChecklistCardProps) {
+  const { lang } = useLanguage();
   const href = `/${checklist.category}/${checklist.slug}`;
+  const tags = getChecklistTags(checklist.category, checklist.slug);
 
   const handleClick = () => {
     navigateTo(href);
@@ -25,14 +29,24 @@ export function ChecklistCard({ checklist, category, index = 0 }: ChecklistCardP
         <Icon name={checklist.icon} size={20} strokeWidth={1.75} />
       </div>
       <div className="min-w-0 flex-1">
-        <h3 className="text-[15px] font-semibold text-[#241d18] leading-snug tracking-tight truncate">
+        <h3 className="text-[15.5px] sm:text-[16px] font-semibold text-[#241d18] leading-snug tracking-tight truncate">
           {checklist.title}
         </h3>
-        {category && (
-          <p className="text-[12px] text-[#8c7d71] mt-0.5 truncate">
-            {category.name}
-          </p>
-        )}
+        <div className="flex items-center gap-2 flex-wrap mt-1">
+          {category && (
+            <span className="text-[12.5px] text-[#8c7d71] truncate">
+              {category.name}
+            </span>
+          )}
+          {tags.slice(0, 1).map((tag) => (
+            <span
+              key={tag.id}
+              className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-md border ${tag.color}`}
+            >
+              {tag.name[lang]}
+            </span>
+          ))}
+        </div>
       </div>
     </button>
   );

@@ -4,7 +4,7 @@ import { Icon } from "./Icon";
 import { CATEGORIES } from "../types";
 import { navigateTo } from "../router";
 import { Menu, MenuItem } from "./ui/navbar-menu";
-import { checklistsByCategory } from "../data";
+import { useLanguage } from "../i18n/LanguageContext";
 
 interface HeaderProps {
   onSearch: (query: string) => void;
@@ -16,6 +16,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { lang, setLang, t, categoryLabel, checklistsByCategory } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -44,6 +45,8 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
     setActiveMenu(null);
     setMobileMenuOpen(false);
   };
+
+  const toggleLang = () => setLang(lang === "en" ? "fr" : "en");
 
   return (
     <header
@@ -76,26 +79,27 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                 onClick={goHome}
                 className="text-[14px] font-medium text-[#4a3c32] hover:text-[#18120e] transition-colors px-2 py-1"
               >
-                Home
+                {t("home")}
               </button>
 
-              <MenuItem setActive={setActiveMenu} active={activeMenu} item="Browse">
+              <MenuItem setActive={setActiveMenu} active={activeMenu} item={t("browse")}>
                 <div className="w-[680px] max-h-[480px] overflow-y-auto p-2 bg-white">
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#f0ebe1] sticky top-0 bg-white z-10">
                     <span className="text-xs font-semibold uppercase tracking-wider text-[#948578]">
-                      Security & Compliance
+                      {t("securityCompliance")}
                     </span>
                     <button
                       onClick={goToBrowse}
                       className="text-xs font-semibold text-[#241d18] hover:text-[#804221] flex items-center gap-1 transition-colors"
                     >
-                      Browse all checklists <Icon name="ArrowRight" size={12} />
+                      {t("browseAllChecklists")} <Icon name="ArrowRight" size={12} />
                     </button>
                   </div>
 
                   <div className="grid grid-cols-3 gap-2">
                     {CATEGORIES.map((cat) => {
                       const count = (checklistsByCategory[cat.id] ?? []).length;
+                      const label = categoryLabel(cat.id);
                       return (
                         <div
                           key={cat.id}
@@ -108,7 +112,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                                 <Icon name={cat.icon} size={15} />
                               </div>
                               <span className="text-sm font-semibold text-[#241d18]">
-                                {cat.name}
+                                {label.name}
                               </span>
                             </div>
                             <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-[#ebe5da] text-[#4a3c32]">
@@ -116,7 +120,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                             </span>
                           </div>
                           <p className="mt-1 text-xs text-[#63564d] line-clamp-1">
-                            {cat.tagline}
+                            {label.tagline}
                           </p>
                         </div>
                       );
@@ -127,8 +131,17 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
             </Menu>
           </div>
 
-          {/* Right Side: Search */}
-          <div className="flex items-center gap-3">
+          {/* Right Side: Language toggle + Search */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <button
+              onClick={toggleLang}
+              className="inline-flex items-center justify-center rounded-full border border-[#e4ded4] bg-white/90 hover:bg-white h-9 px-3.5 text-xs font-semibold text-[#382d25] transition-all hover:border-[#b8aca0] hover:shadow-xs"
+              aria-label="Switch language"
+              title={lang === "en" ? "Passer en français" : "Switch to English"}
+            >
+              {t("languageToggle")}
+            </button>
+
             <div className="relative">
               {searchOpen ? (
                 <div className="flex items-center gap-2 animate-fade-in">
@@ -148,7 +161,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                         }
                       }}
                       autoFocus
-                      placeholder="Search checklists..."
+                      placeholder={t("searchChecklists")}
                       className="w-full rounded-full border border-[#d8d0c4] bg-white py-2 pl-9 pr-8 text-sm text-[#241d18] placeholder:text-[#948578] outline-none transition-all focus:border-[#241d18] focus:ring-2 focus:ring-[#241d18]/5 shadow-sm"
                     />
                     {searchQuery && (
@@ -164,7 +177,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                     onClick={() => setSearchOpen(false)}
                     className="text-xs font-medium text-[#63564d] hover:text-[#241d18] px-2 py-1 rounded-lg"
                   >
-                    Cancel
+                    {t("cancel")}
                   </button>
                 </div>
               ) : (
@@ -178,7 +191,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                   className="inline-flex items-center gap-2 rounded-full border border-[#e4ded4] bg-white/90 hover:bg-white px-4 py-2 text-sm font-medium text-[#382d25] transition-all hover:border-[#b8aca0] hover:shadow-xs"
                 >
                   <Icon name="Search" size={15} className="text-[#63564d]" />
-                  <span>Search</span>
+                  <span>{t("search")}</span>
                 </button>
               )}
             </div>
@@ -203,7 +216,7 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
                 className="flex items-center gap-3 px-3 py-2 text-sm font-semibold text-[#241d18] hover:bg-[#ebe5da] rounded-xl transition-colors text-left"
               >
                 <Icon name="Home" size={18} />
-                Home
+                {t("home")}
               </button>
               <button
                 onClick={goToBrowse}
@@ -211,30 +224,33 @@ export function Header({ onSearch, searchQuery }: HeaderProps) {
               >
                 <span className="flex items-center gap-3">
                   <Icon name="Grid3x3" size={18} />
-                  Browse all
+                  {t("browseAll")}
                 </span>
                 <Icon name="ArrowRight" size={15} className="text-[#948578]" />
               </button>
 
               <div className="pt-2 mt-2 border-t border-[#e8e2d8]">
                 <p className="px-3 text-xs font-semibold text-[#948578] uppercase tracking-wider mb-2">
-                  Categories
+                  {t("categories")}
                 </p>
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    onClick={() => goToCategory(cat.id)}
-                    className="flex items-center justify-between w-full px-3 py-2 text-sm font-medium text-[#4a3c32] hover:bg-[#ebe5da] rounded-xl transition-colors text-left"
-                  >
-                    <span className="flex items-center gap-3">
-                      <Icon name={cat.icon} size={17} className="text-[#63564d]" />
-                      {cat.name}
-                    </span>
-                    <span className="text-xs text-[#948578]">
-                      {(checklistsByCategory[cat.id] ?? []).length}
-                    </span>
-                  </button>
-                ))}
+                {CATEGORIES.map((cat) => {
+                  const label = categoryLabel(cat.id);
+                  return (
+                    <button
+                      key={cat.id}
+                      onClick={() => goToCategory(cat.id)}
+                      className="flex items-center justify-between w-full px-3 py-2 text-sm font-medium text-[#4a3c32] hover:bg-[#ebe5da] rounded-xl transition-colors text-left"
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon name={cat.icon} size={17} className="text-[#63564d]" />
+                        {label.name}
+                      </span>
+                      <span className="text-xs text-[#948578]">
+                        {(checklistsByCategory[cat.id] ?? []).length}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </nav>
           </div>

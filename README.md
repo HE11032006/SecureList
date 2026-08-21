@@ -1,120 +1,104 @@
-# SecureList
+# SecureList 🛡️
 
-SecureList is an open-source, interactive compliance and security checklist platform designed for software engineers, product managers, and founders. It provides structured, actionable audit workflows to verify legal standards (GDPR, cookie policies, terms of service) and security hardening (HTTPS, SQL injection prevention, 2FA, session policies) prior to production launch.
+SecureList is an open-source, bilingual (English & French) interactive cybersecurity and legal compliance checklist platform. Designed for developers, founders, and security practitioners, it provides structured, actionable audit workflows to verify legal standards (GDPR, cookie policies) and security hardening (OWASP Top 10, NIST CSF 2.0, ISO 27001, CIS Controls) before shipping to production.
 
----
-
-## The Problem
-
-Launching modern software products involves strict legal regulations and continuous security threats:
-
-1. **Regulatory Non-Compliance Risk**: Many teams overlook essential legal requirements such as explicit cookie consent banners, privacy policies aligned with GDPR/CCPA, and terms of service, exposing organizations to severe financial penalties and legal liability.
-2. **Security Blind Spots**: Basic security vulnerabilities (unhashed passwords, missing HTTPS, unauthenticated API endpoints, weak session management) frequently slip into production environments due to the absence of a standardized pre-launch verification workflow.
-3. **Fragmented Resources**: Developers often have to search across disparate government websites, security guidelines, and legal articles to identify requirements relevant to their specific product type (website, web application, or mobile app).
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Bilingual: EN / FR](https://img.shields.io/badge/Language-EN%20%2F%20FR-emerald.svg)](src/i18n/)
+[![Built with Vite](https://img.shields.io/badge/Built%20with-Vite-purple.svg)](https://vitejs.dev/)
 
 ---
 
-## The Solution
+## ✨ Features
 
-SecureList addresses these challenges by offering a centralized, intuitive directory of domain-specific checklists:
-
-- **Targeted Categories**: Dedicated verification lists covering Websites, Web Apps, Mobile Applications, Design Systems, and Critical User Flows.
-- **Interactive Auditing**: Local progress persistence that allows developers to mark off items dynamically during code reviews and pre-release audits.
-- **Actionable Guidance**: Every checklist item provides concrete implementation context rather than vague high-level concepts.
-- **Export and Tool Integration**: Ability to copy audit results directly to clipboard as structured plain text or import them into issue trackers (Notion, GitHub, Linear, Slack, Trello).
-
----
-
-## Supported Categories
-
-- **Website**: Mentions legales, Privacy policy (GDPR/CCPA), Cookie consent manager, Terms of service, Right to erasure workflows.
-- **Web App**: HTTPS and SSL/TLS configuration, SQL injection and XSS defenses, Two-factor authentication (2FA), Session management, Strong password validation.
-- **Mobile App**: Native permissions, secure local storage, biometric authentication, secure network communication, push notification opt-in rules.
-- **Design System**: Accessibility standards (WCAG 2.1), color contrast ratios, focus rings, screen reader labels, keyboard navigation.
-- **Flows**: Authentication and password reset, payment and checkout security, account deletion protocols, file upload validation.
+- 🌐 **100% Bilingual**: Instant language toggle between English and French across all checklists and UI.
+- 🏷️ **Framework & Standard Tags**: Filter checklists by **OWASP Top 10**, **GDPR / RGPD**, **NIST CSF 2.0**, **ISO 27001**, and **CIS Controls**.
+- 📋 **15 Comprehensive Categories**: From Identity & Access to Cloud Security, DevSecOps, IoT, and Advanced Detection.
+- 💾 **Local Progress Persistence**: Check off requirements in real-time with instant browser persistence (no account or backend required).
+- 📋 **One-Click Plaintext Export**: Export audit checklists and progress directly to your clipboard for pull requests, issue trackers, or documentation.
 
 ---
 
-## Tech Stack
+## 🗂️ Supported Categories (15)
+
+1. **Identity & Access (`identite-acces`)**: Authentication, MFA, sessions, and access lifecycle.
+2. **Web Application Security (`securite-web`)**: Injection prevention, XSS, CSRF, and security headers.
+3. **API Security (`securite-api`)**: Endpoint authentication, rate limiting, and secrets.
+4. **Mobile Security (`securite-mobile`)**: Native app hardening for iOS and Android.
+5. **Desktop Security (`securite-desktop`)**: Endpoint hardening for workstations and laptops.
+6. **Cloud Security (`cloud`)**: IAM, secrets, storage, and cloud-native controls.
+7. **Containers & Kubernetes (`conteneurs-k8s`)**: Image hygiene, pod security, and cluster RBAC.
+8. **IoT & Firmware (`iot-firmware`)**: Connected devices, OTA updates, and hardware trust.
+9. **Detection & Logging (`detection-logging`)**: Centralized logs, alerting, and anomaly detection.
+10. **Backup & Recovery (`sauvegarde-reprise`)**: Backups, RTO/RPO, and business continuity.
+11. **Incident Response (`reponse-incidents`)**: Containment, communication, and breach procedures.
+12. **DevSecOps (`devsecops`)**: Security gates in CI/CD and secure development.
+13. **Governance & Risk (`gouvernance`)**: Policies, risk registers, and vendor management.
+14. **Legal Compliance (`conformite`)**: GDPR, consent, cookies, and data protection laws.
+15. **Advanced Detection (`detection-avancee`)**: SOC-level threat hunting and enterprise detection.
+
+---
+
+## 🛠️ Tech Stack
 
 - **Framework**: React 18 with TypeScript
 - **Bundler & Tooling**: Vite
 - **Styling**: Tailwind CSS
-- **Component Primitives**: Radix UI
-- **Animations**: Framer Motion
 - **Icons**: Lucide React
 
 ---
 
-## Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - Node.js (version 18 or higher)
 - npm or yarn
 
-### Installation
+### Installation & Local Run
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-username/securelist.git
-   cd securelist
-   ```
+```bash
+# 1. Clone the repository
+git clone https://github.com/your-username/securelist.git
+cd securelist
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+# 2. Install dependencies
+npm install
 
-3. Start the local development server:
-   ```bash
-   npm run dev
-   ```
+# 3. Start local development server
+npm run dev
 
-4. Build for production:
-   ```bash
-   npm run build
-   ```
+# 4. Build for production
+npm run build
+```
 
 ---
 
-## Contributing
+## ☁️ Deployment
 
-Contributions are welcome and encouraged. SecureList relies on community feedback and contributions from security specialists and legal practitioners to maintain up-to-date checklists.
+### Deploy on Vercel
 
-### How to Add or Update a Checklist
+1. Push your repository to GitHub / GitLab.
+2. Go to [Vercel](https://vercel.com) and click **"Add New" > "Project"**.
+3. Import your `securelist` repository.
+4. Framework Preset will automatically detect **Vite**.
+5. Click **Deploy**.
 
-1. Fork the repository.
-2. Create a new branch:
-   ```bash
-   git checkout -b feature/add-new-checklist
-   ```
-3. Locate the appropriate category file in `src/data/` (e.g., `src/data/webApp.ts`, `src/data/website.ts`, `src/data/mobile.ts`).
-4. Add your checklist following the TypeScript schema:
-   ```typescript
-   {
-     slug: "your-checklist-slug",
-     title: "Checklist Title",
-     category: "web-app",
-     icon: "Shield",
-     summary: "A concise summary describing the purpose of this audit.",
-     items: [
-       {
-         title: "Requirement Title",
-         description: "Detailed guidance on how to verify and fulfill this requirement.",
-         group: "Security"
-       }
-     ]
-   }
-   ```
-5. Run tests and verify the build passes:
-   ```bash
-   npm run build
-   ```
-6. Commit your changes and open a Pull Request against the `main` branch with a clear description of the new checklist.
+The repository includes a `vercel.json` configured with SPA routing rewrites to ensure direct URL navigation and page reloads work seamlessly.
 
 ---
 
-## License
+## 🤝 Contributing
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for full details.
+Contributions are welcome! If you want to add or improve checklists in English or French:
+
+1. Fork the project.
+2. Create your feature branch (`git checkout -b feature/new-checklist`).
+3. Add or modify checklists in `src/data/en/` and `src/data/fr/`.
+4. Test the build: `npm run build`.
+5. Commit your changes and open a Pull Request.
+
+---
+
+## 📄 License
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.

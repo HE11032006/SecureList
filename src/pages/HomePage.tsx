@@ -2,11 +2,12 @@ import { useState } from "react";
 import { Icon } from "../components/Icon";
 import { CategorySection } from "../components/CategorySection";
 import { CATEGORIES } from "../types";
-import { checklistsByCategory, allChecklists } from "../data";
 import { navigateTo } from "../router";
 import { CheckboxGroup, CheckboxItem } from "../components/ui/checkbox-group";
+import { useLanguage } from "../i18n/LanguageContext";
 
 export function HomePage() {
+  const { t, categoryLabel, checklistsByCategory, allChecklists } = useLanguage();
   const totalCount = allChecklists.length;
   const goToBrowse = () => navigateTo("/browse");
 
@@ -48,10 +49,10 @@ export function HomePage() {
                 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[#241d18] leading-[1.08] animate-fade-in-up opacity-0"
                 style={{ animationDelay: "60ms" }}
               >
-                Leave no legal detail to chance,
+                {t("heroTitle1")}
                 <br />
                 <span className="font-serif italic font-normal text-[#6b584a]">
-                  ship secure products.
+                  {t("heroTitle2")}
                 </span>
               </h1>
 
@@ -59,8 +60,7 @@ export function HomePage() {
                 className="mx-auto lg:mx-0 mt-5 max-w-xl text-base sm:text-lg text-[#63564d] leading-relaxed animate-fade-in-up opacity-0"
                 style={{ animationDelay: "120ms" }}
               >
-                Interactive checklists to audit security hardening, GDPR compliance,
-                and digital governance before you ship to production.
+                {t("heroSubtitle")}
               </p>
 
               <div
@@ -71,7 +71,7 @@ export function HomePage() {
                   onClick={goToBrowse}
                   className="inline-flex items-center gap-2 rounded-full bg-[#241d18] px-6 py-3 text-sm font-semibold text-[#fdfcf9] shadow-sm transition-all hover:bg-[#150f0c] hover:shadow-md active:scale-[0.98]"
                 >
-                  Browse all checklists
+                  {t("browseAllChecklists")}
                   <Icon name="ArrowRight" size={16} />
                 </button>
                 <button
@@ -79,7 +79,7 @@ export function HomePage() {
                   className="inline-flex items-center gap-2 rounded-full border border-[#d8cfc2] bg-white px-6 py-3 text-sm font-semibold text-[#382d25] transition-all hover:border-[#a89a8c] hover:bg-[#faf7f2] active:scale-[0.98]"
                 >
                   <Icon name="KeyRound" size={16} />
-                  Start with identity & access
+                  {t("startWithIdentity")}
                 </button>
               </div>
             </div>
@@ -109,30 +109,32 @@ export function HomePage() {
 
       {/* Category sections */}
       <div className="mx-auto max-w-6xl px-4 sm:px-6 divide-y divide-[#e8e2d8]">
-        {CATEGORIES.map((cat) => (
-          <CategorySection
-            key={cat.id}
-            category={cat}
-            checklists={checklistsByCategory[cat.id] ?? []}
-          />
-        ))}
+        {CATEGORIES.map((cat) => {
+          const label = categoryLabel(cat.id);
+          return (
+            <CategorySection
+              key={cat.id}
+              category={{ ...cat, name: label.name, tagline: label.tagline }}
+              checklists={checklistsByCategory[cat.id] ?? []}
+            />
+          );
+        })}
       </div>
 
       {/* CTA banner */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 mt-16 mb-8">
         <div className="relative overflow-hidden rounded-3xl bg-[#241d18] px-8 py-14 text-center shadow-lg">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#fdfcf9]">
-            Secure your product today.
+            {t("ctaTitle")}
           </h2>
           <p className="mx-auto mt-3 max-w-md text-sm text-[#d4c8bd] leading-relaxed">
-            Search across legal requirements and security audits to find the
-            checklist that fits your next project launch.
+            {t("ctaSubtitle")}
           </p>
           <button
             onClick={goToBrowse}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#fdfcf9] px-6 py-3 text-sm font-semibold text-[#241d18] transition-all hover:bg-white hover:scale-105 active:scale-[0.98] shadow-md"
           >
-            Browse all {totalCount} checklists
+            {t("browseAllCount").replace("{count}", String(totalCount))}
             <Icon name="ArrowRight" size={16} />
           </button>
         </div>

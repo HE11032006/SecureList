@@ -425,7 +425,7 @@ export const designSystemChecklists: Checklist[] = [
     summary:
       "An icon set should be consistent in style, weight, and sizing. Icons aid recognition, not decoration.",
     items: [
-      { group: "Set", title: "Consistent style", description: "Outline, filled, or duotone — pick one." },
+      { group: "Set", title: "Consistent style", description: "Outline, filled, or duotone   pick one." },
       { group: "Set", title: "Consistent weight", description: "Stroke width matches across the set." },
       { group: "Sizes", title: "Standard sizes", description: "16, 20, 24, 32 px." },
       { group: "Usage", title: "Paired with a label", description: "Don't rely on icon meaning alone." },
