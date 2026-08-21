@@ -5,7 +5,7 @@ export const devsecopsChecklists: Checklist[] = [
     slug: "pipeline-security-scanning",
     title: "Pipeline Security Scanning",
     category: "devsecops",
-    icon: "GitBranch",
+    icon: "GitPullRequest",
     summary:
       "Security checks in CI/CD catch vulnerabilities before they reach production. SAST, dependency scanning, and secret detection should run automatically on every pull request.",
     items: [
@@ -14,7 +14,7 @@ export const devsecopsChecklists: Checklist[] = [
       { group: "Dependency scanning", title: "SCA in build pipeline", description: "Scan third-party dependencies for known vulnerabilities as part of every build." },
       { group: "Dependency scanning", title: "Automated dependency update PRs", description: "Use Dependabot, Renovate, or equivalent to propose security updates automatically." },
       { group: "Secret scanning", title: "Secret scanning on push", description: "Scan commits and pull requests for accidentally committed API keys or passwords." },
-      { group: "Secret scanning", title: "Leaked secret revocation procedure", description: "If a secret is committed, revoke it immediately and rotate — don't just delete the commit." },
+      { group: "Secret scanning", title: "Leaked secret revocation procedure", description: "If a secret is committed, revoke it immediately and rotate   don't just delete the commit." },
       { group: "Container scanning", title: "Container images scanned in CI", description: "Scan Docker/OCI images for vulnerabilities before pushing to the registry." },
     ],
     related: ["devsecops/security-testing-dast", "devsecops/secure-development-process"],
@@ -23,9 +23,9 @@ export const devsecopsChecklists: Checklist[] = [
     slug: "security-testing-dast",
     title: "Security Testing (DAST & Pentest)",
     category: "devsecops",
-    icon: "ShieldCheck",
+    icon: "Target",
     summary:
-      "Static analysis finds code-level issues. Dynamic testing finds runtime vulnerabilities. Both are needed — plus periodic penetration testing proportional to what's at stake.",
+      "Static analysis finds code-level issues. Dynamic testing finds runtime vulnerabilities. Both are needed   plus periodic penetration testing proportional to what's at stake.",
     items: [
       { group: "Dynamic testing", title: "DAST on staging environment", description: "Test the running application (OWASP ZAP, Burp Suite) against staging before release." },
       { group: "Dynamic testing", title: "DAST integrated in release pipeline", description: "Run DAST scans as a gate before production deployment for critical applications." },
@@ -39,9 +39,9 @@ export const devsecopsChecklists: Checklist[] = [
     slug: "secure-development-process",
     title: "Secure Development Process",
     category: "devsecops",
-    icon: "ListChecks",
+    icon: "BookOpenCheck",
     summary:
-      "Tools alone don't make code secure — process does. Security reviews, threat modeling, and a prioritized backlog turn security from a one-time audit into an ongoing practice.",
+      "Tools alone don't make code secure   process does. Security reviews, threat modeling, and a prioritized backlog turn security from a one-time audit into an ongoing practice.",
     items: [
       { group: "Design phase", title: "Security review before major changes", description: "Review the security implications of significant architecture or infrastructure changes before building." },
       { group: "Design phase", title: "Threat modeling for new features", description: "Identify threats and mitigations for features handling sensitive data or authentication." },

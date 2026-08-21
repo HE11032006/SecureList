@@ -5,15 +5,15 @@ export const gouvernanceChecklists: Checklist[] = [
     slug: "security-governance",
     title: "Security Governance",
     category: "gouvernance",
-    icon: "Building2",
+    icon: "Landmark",
     summary:
-      "Security is an organizational discipline, not just a technical one. Document ownership, policies, and review cadences — structured around the NIST Cybersecurity Framework 2.0 Govern function.",
+      "Security is an organizational discipline, not just a technical one. Document ownership, policies, and review cadences   structured around the NIST Cybersecurity Framework 2.0 Govern function.",
     items: [
-      { group: "Ownership", title: "Security owner designated", description: "Document who is responsible for security decisions — even if it's the CTO wearing multiple hats." },
+      { group: "Ownership", title: "Security owner designated", description: "Document who is responsible for security decisions   even if it's the CTO wearing multiple hats." },
       { group: "Ownership", title: "Security policy documented", description: "Write a security policy covering acceptable use, data handling, and incident reporting." },
       { group: "Ownership", title: "Policy communicated to team", description: "Ensure every employee has read and acknowledged the security policy." },
       { group: "Review cadence", title: "Periodic control review scheduled", description: "Review security controls, access rights, and policies quarterly or annually." },
-      { group: "Review cadence", title: "Review findings tracked", description: "Document review findings and track remediation — don't just checkbox the review." },
+      { group: "Review cadence", title: "Review findings tracked", description: "Document review findings and track remediation   don't just checkbox the review." },
       { group: "Compliance mapping", title: "Applicable regulations identified", description: "Identify which regulations apply to your product (GDPR, PCI DSS, HIPAA, SOC 2).", tip: "See Legal Compliance for the data-protection side in detail." },
     ],
     related: ["gouvernance/risk-assessment", "gouvernance/vendor-third-party-risk"],
@@ -22,7 +22,7 @@ export const gouvernanceChecklists: Checklist[] = [
     slug: "risk-assessment",
     title: "Risk Assessment",
     category: "gouvernance",
-    icon: "AlertCircle",
+    icon: "PieChart",
     summary:
       "You can't protect everything equally. Identify your most valuable assets, rank threats by likelihood and impact, and focus mitigation efforts where they matter most.",
     items: [
@@ -56,11 +56,11 @@ export const gouvernanceChecklists: Checklist[] = [
     slug: "asset-data-classification",
     title: "Asset & Data Classification",
     category: "gouvernance",
-    icon: "FileBox",
+    icon: "Tags",
     summary:
-      "Not all data is equal. Classification drives which controls apply — encryption for confidential data, public access controls for internal docs, and strict handling for restricted/PII data.",
+      "Not all data is equal. Classification drives which controls apply   encryption for confidential data, public access controls for internal docs, and strict handling for restricted/PII data.",
     items: [
-      { group: "Data classification", title: "Classification levels defined", description: "Define at least four levels: Public, Internal, Confidential, Restricted — with clear criteria for each." },
+      { group: "Data classification", title: "Classification levels defined", description: "Define at least four levels: Public, Internal, Confidential, Restricted   with clear criteria for each." },
       { group: "Data classification", title: "Data mapped to classification levels", description: "Document which data types (emails, payment info, health records) fall into each level." },
       { group: "Handling rules", title: "Handling rules per classification", description: "Define how each classification level must be stored, transmitted, shared, and destroyed." },
       { group: "Handling rules", title: "Labeling in practice", description: "Apply classification labels in document management, ticket systems, and communication tools." },

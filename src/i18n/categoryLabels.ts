@@ -1,0 +1,38 @@
+import type { CategoryId, Lang } from "../types";
+
+export const categoryLabels: Record<Lang, Record<CategoryId, { name: string; tagline: string }>> = {
+  en: {
+    "identite-acces": { name: "Identity & Access", tagline: "Authentication, MFA, sessions, and access lifecycle" },
+    "securite-web": { name: "Web Application Security", tagline: "Injection prevention, XSS, CSRF, and security headers" },
+    "securite-api": { name: "API Security", tagline: "Endpoint authentication, rate limiting, and secrets" },
+    "securite-mobile": { name: "Mobile Security", tagline: "Native app hardening for iOS and Android" },
+    "securite-desktop": { name: "Desktop Security", tagline: "Endpoint hardening for workstations and laptops" },
+    cloud: { name: "Cloud Security", tagline: "IAM, secrets, storage, and cloud-native controls" },
+    "conteneurs-k8s": { name: "Containers & Kubernetes", tagline: "Image hygiene, pod security, and cluster RBAC" },
+    "iot-firmware": { name: "IoT & Firmware", tagline: "Connected devices, OTA updates, and hardware trust" },
+    "detection-logging": { name: "Detection & Logging", tagline: "Centralized logs, alerting, and anomaly detection" },
+    "sauvegarde-reprise": { name: "Backup & Recovery", tagline: "Backups, RTO/RPO, and business continuity" },
+    "reponse-incidents": { name: "Incident Response", tagline: "Containment, communication, and breach procedures" },
+    devsecops: { name: "DevSecOps", tagline: "Security gates in CI/CD and secure development" },
+    gouvernance: { name: "Governance & Risk", tagline: "Policies, risk registers, and vendor management" },
+    conformite: { name: "Legal Compliance", tagline: "GDPR, consent, cookies, and data protection laws" },
+    "detection-avancee": { name: "Advanced Detection", tagline: "SOC-level threat hunting and enterprise detection" },
+  },
+  fr: {
+    "identite-acces": { name: "Identité & Accès", tagline: "Authentification, MFA, sessions et cycle de vie des accès" },
+    "securite-web": { name: "Sécurité des applications web", tagline: "Prévention des injections, XSS, CSRF et en-têtes de sécurité" },
+    "securite-api": { name: "Sécurité des API", tagline: "Authentification des endpoints, limitation de débit et secrets" },
+    "securite-mobile": { name: "Sécurité mobile", tagline: "Durcissement des apps natives iOS et Android" },
+    "securite-desktop": { name: "Sécurité desktop", tagline: "Durcissement des postes de travail et ordinateurs portables" },
+    cloud: { name: "Sécurité cloud", tagline: "IAM, secrets, stockage et contrôles cloud-native" },
+    "conteneurs-k8s": { name: "Conteneurs & Kubernetes", tagline: "Hygiène des images, sécurité des pods et RBAC de cluster" },
+    "iot-firmware": { name: "IoT & Firmware", tagline: "Objets connectés, mises à jour OTA et confiance matérielle" },
+    "detection-logging": { name: "Détection & Journalisation", tagline: "Logs centralisés, alertes et détection d'anomalies" },
+    "sauvegarde-reprise": { name: "Sauvegarde & Reprise", tagline: "Sauvegardes, RTO/RPO et continuité d'activité" },
+    "reponse-incidents": { name: "Réponse aux incidents", tagline: "Confinement, communication et procédures de violation" },
+    devsecops: { name: "DevSecOps", tagline: "Contrôles de sécurité en CI/CD et développement sécurisé" },
+    gouvernance: { name: "Gouvernance & Risques", tagline: "Politiques, registre de risques et gestion des fournisseurs" },
+    conformite: { name: "Conformité juridique", tagline: "RGPD, consentement, cookies et lois sur la protection des données" },
+    "detection-avancee": { name: "Détection avancée", tagline: "Chasse aux menaces et détection niveau SOC/entreprise" },
+  },
+};

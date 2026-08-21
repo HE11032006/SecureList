@@ -1,3 +1,5 @@
+export type Lang = "en" | "fr";
+
 export type CategoryId =
   | "identite-acces"
   | "securite-web"

@@ -1,71 +1,76 @@
-import type { Checklist } from "../types";
-import { identiteAccesChecklists } from "./identite-acces";
-import { securiteWebChecklists } from "./securite-web";
-import { securiteApiChecklists } from "./securite-api";
-import { securiteMobileChecklists } from "./securite-mobile";
-import { securiteDesktopChecklists } from "./securite-desktop";
-import { cloudChecklists } from "./cloud";
-import { conteneursK8sChecklists } from "./conteneurs-k8s";
-import { iotFirmwareChecklists } from "./iot-firmware";
-import { detectionLoggingChecklists } from "./detection-logging";
-import { sauvegardeRepriseChecklists } from "./sauvegarde-reprise";
-import { reponseIncidentsChecklists } from "./reponse-incidents";
-import { devsecopsChecklists } from "./devsecops";
-import { gouvernanceChecklists } from "./gouvernance";
-import { conformiteChecklists } from "./conformite";
-import { detectionAvanceeChecklists } from "./detection-avancee";
+import type { Checklist, Lang } from "../types";
+import * as en from "./en";
+import * as fr from "./fr";
 
-export const allChecklists: Checklist[] = [
-  ...identiteAccesChecklists,
-  ...securiteWebChecklists,
-  ...securiteApiChecklists,
-  ...securiteMobileChecklists,
-  ...securiteDesktopChecklists,
-  ...cloudChecklists,
-  ...conteneursK8sChecklists,
-  ...iotFirmwareChecklists,
-  ...detectionLoggingChecklists,
-  ...sauvegardeRepriseChecklists,
-  ...reponseIncidentsChecklists,
-  ...devsecopsChecklists,
-  ...gouvernanceChecklists,
-  ...conformiteChecklists,
-  ...detectionAvanceeChecklists,
-];
+type DataModule = typeof en;
 
-export const checklistsByCategory: Record<string, Checklist[]> = {
-  "identite-acces": identiteAccesChecklists,
-  "securite-web": securiteWebChecklists,
-  "securite-api": securiteApiChecklists,
-  "securite-mobile": securiteMobileChecklists,
-  "securite-desktop": securiteDesktopChecklists,
-  cloud: cloudChecklists,
-  "conteneurs-k8s": conteneursK8sChecklists,
-  "iot-firmware": iotFirmwareChecklists,
-  "detection-logging": detectionLoggingChecklists,
-  "sauvegarde-reprise": sauvegardeRepriseChecklists,
-  "reponse-incidents": reponseIncidentsChecklists,
-  devsecops: devsecopsChecklists,
-  gouvernance: gouvernanceChecklists,
-  conformite: conformiteChecklists,
-  "detection-avancee": detectionAvanceeChecklists,
+function buildAll(mod: DataModule): Checklist[] {
+  return [
+    ...mod.identiteAccesChecklists,
+    ...mod.securiteWebChecklists,
+    ...mod.securiteApiChecklists,
+    ...mod.securiteMobileChecklists,
+    ...mod.securiteDesktopChecklists,
+    ...mod.cloudChecklists,
+    ...mod.conteneursK8sChecklists,
+    ...mod.iotFirmwareChecklists,
+    ...mod.detectionLoggingChecklists,
+    ...mod.sauvegardeRepriseChecklists,
+    ...mod.reponseIncidentsChecklists,
+    ...mod.devsecopsChecklists,
+    ...mod.gouvernanceChecklists,
+    ...mod.conformiteChecklists,
+    ...mod.detectionAvanceeChecklists,
+  ];
+}
+
+function buildByCategory(mod: DataModule): Record<string, Checklist[]> {
+  return {
+    "identite-acces": mod.identiteAccesChecklists,
+    "securite-web": mod.securiteWebChecklists,
+    "securite-api": mod.securiteApiChecklists,
+    "securite-mobile": mod.securiteMobileChecklists,
+    "securite-desktop": mod.securiteDesktopChecklists,
+    cloud: mod.cloudChecklists,
+    "conteneurs-k8s": mod.conteneursK8sChecklists,
+    "iot-firmware": mod.iotFirmwareChecklists,
+    "detection-logging": mod.detectionLoggingChecklists,
+    "sauvegarde-reprise": mod.sauvegardeRepriseChecklists,
+    "reponse-incidents": mod.reponseIncidentsChecklists,
+    devsecops: mod.devsecopsChecklists,
+    gouvernance: mod.gouvernanceChecklists,
+    conformite: mod.conformiteChecklists,
+    "detection-avancee": mod.detectionAvanceeChecklists,
+  };
+}
+
+const DATA: Record<Lang, { all: Checklist[]; byCategory: Record<string, Checklist[]> }> = {
+  en: { all: buildAll(en), byCategory: buildByCategory(en) },
+  fr: { all: buildAll(fr), byCategory: buildByCategory(fr) },
 };
 
+export function getAllChecklists(lang: Lang): Checklist[] {
+  return DATA[lang].all;
+}
+
+export function getChecklistsByCategory(lang: Lang): Record<string, Checklist[]> {
+  return DATA[lang].byCategory;
+}
+
 export function getChecklist(
+  lang: Lang,
   category: string,
   slug: string,
 ): Checklist | undefined {
-  return allChecklists.find(
-    (c) => c.category === category && c.slug === slug,
-  );
+  return DATA[lang].all.find((c) => c.category === category && c.slug === slug);
 }
 
-export function getRelatedChecklists(checklist: Checklist): Checklist[] {
+export function getRelatedChecklists(lang: Lang, checklist: Checklist): Checklist[] {
   if (!checklist.related) return [];
   return checklist.related
     .map((ref) => {
       const [cat, sl] = ref.split("/");
-      return getChecklist(cat, sl);
+      return getChecklist(lang, cat, sl);
     })
     .filter((c): c is Checklist => c !== undefined);
 }

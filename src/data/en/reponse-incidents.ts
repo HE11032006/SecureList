@@ -5,9 +5,9 @@ export const reponseIncidentsChecklists: Checklist[] = [
     slug: "incident-response-plan",
     title: "Incident Response Plan",
     category: "reponse-incidents",
-    icon: "AlertTriangle",
+    icon: "Flame",
     summary:
-      "When a security incident happens, panic is the default. A documented response plan — who to call, how to contain, what to preserve — turns chaos into a structured response.",
+      "When a security incident happens, panic is the default. A documented response plan   who to call, how to contain, what to preserve   turns chaos into a structured response.",
     items: [
       { group: "Preparation", title: "Incident response procedure documented", description: "Document the steps to take when a security incident is detected: identify, contain, eradicate, recover." },
       { group: "Preparation", title: "Incident response team identified", description: "Name the people responsible for security incidents, with primary and backup contacts." },
@@ -31,7 +31,7 @@ export const reponseIncidentsChecklists: Checklist[] = [
       { group: "Legal obligations", title: "Applicable breach notification laws identified", description: "Identify which breach notification requirements apply based on where your users are located (GDPR 72h, state laws, sector rules)." },
       { group: "Legal obligations", title: "Notification timelines documented", description: "Document the maximum time allowed to notify authorities and affected users in each jurisdiction." },
       { group: "Communication plan", title: "Internal escalation path defined", description: "Define who decides to declare an incident, who notifies leadership, and who engages legal counsel." },
-      { group: "Communication plan", title: "User notification template prepared", description: "Draft a breach notification template in advance — what happened, what data was affected, what users should do." },
+      { group: "Communication plan", title: "User notification template prepared", description: "Draft a breach notification template in advance   what happened, what data was affected, what users should do." },
       { group: "Communication plan", title: "Authority notification procedure", description: "Know which data protection authority to contact and how (CNIL, ICO, etc.) before an incident occurs." },
       { group: "External communication", title: "PR/communications plan for breaches", description: "Prepare holding statements and designate a spokesperson for media inquiries." },
       { group: "External communication", title: "Customer/partner notification process", description: "Define how and when to notify enterprise customers, partners, and subprocessors." },
