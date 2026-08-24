@@ -1,5 +1,9 @@
 # SecureList 🛡️
 
+**English** | [Français](README.fr.md)
+
+🔗 **Live site**: [secure-list.vercel.app](https://secure-list.vercel.app/#/)
+
 SecureList is an open-source, bilingual (English & French) interactive cybersecurity and legal compliance checklist platform. Designed for developers, founders, and security practitioners, it provides structured, actionable audit workflows to verify legal standards (GDPR, cookie policies) and security hardening (OWASP Top 10, NIST CSF 2.0, ISO 27001, CIS Controls) before shipping to production.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -58,8 +62,8 @@ SecureList is an open-source, bilingual (English & French) interactive cybersecu
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/securelist.git
-cd securelist
+git clone https://github.com/HE11032006/SecureList.git
+cd SecureList
 
 # 2. Install dependencies
 npm install
