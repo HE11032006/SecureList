@@ -77,20 +77,6 @@ npm run build
 
 ---
 
-## ☁️ Déploiement
-
-### Déployer sur Vercel
-
-1. Poussez votre dépôt sur GitHub / GitLab.
-2. Allez sur [Vercel](https://vercel.com) et cliquez sur **"Add New" > "Project"**.
-3. Importez votre dépôt `SecureList`.
-4. Le preset de framework détectera automatiquement **Vite**.
-5. Cliquez sur **Deploy**.
-
-Le dépôt inclut un `vercel.json` configuré avec des règles de réécriture SPA pour que la navigation par URL directe et le rechargement de page fonctionnent correctement.
-
----
-
 ## 🤝 Contribuer
 
 Les contributions sont les bienvenues ! Si vous voulez ajouter ou améliorer des checklists en anglais ou en français :

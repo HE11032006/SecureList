@@ -77,20 +77,6 @@ npm run build
 
 ---
 
-## ☁️ Deployment
-
-### Deploy on Vercel
-
-1. Push your repository to GitHub / GitLab.
-2. Go to [Vercel](https://vercel.com) and click **"Add New" > "Project"**.
-3. Import your `securelist` repository.
-4. Framework Preset will automatically detect **Vite**.
-5. Click **Deploy**.
-
-The repository includes a `vercel.json` configured with SPA routing rewrites to ensure direct URL navigation and page reloads work seamlessly.
-
----
-
 ## 🤝 Contributing
 
 Contributions are welcome! If you want to add or improve checklists in English or French:
