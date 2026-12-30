@@ -1,8 +1,8 @@
-# SecureList 🛡️
+# SecureList
 
 **English** | [Français](README.fr.md)
 
-🔗 **Live site**: [secure-list.vercel.app](https://secure-list.vercel.app/#/)
+**Live site**: [securelist.euloge.me](https://securelist.euloge.me)
 
 SecureList is an open-source, bilingual (English & French) interactive cybersecurity and legal compliance checklist platform. Designed for developers, founders, and security practitioners, it provides structured, actionable audit workflows to verify legal standards (GDPR, cookie policies) and security hardening (OWASP Top 10, NIST CSF 2.0, ISO 27001, CIS Controls) before shipping to production.
 
@@ -12,17 +12,18 @@ SecureList is an open-source, bilingual (English & French) interactive cybersecu
 
 ---
 
-## ✨ Features
+## **Features**
 
-- 🌐 **100% Bilingual**: Instant language toggle between English and French across all checklists and UI.
-- 🏷️ **Framework & Standard Tags**: Filter checklists by **OWASP Top 10**, **GDPR / RGPD**, **NIST CSF 2.0**, **ISO 27001**, and **CIS Controls**.
-- 📋 **15 Comprehensive Categories**: From Identity & Access to Cloud Security, DevSecOps, IoT, and Advanced Detection.
-- 💾 **Local Progress Persistence**: Check off requirements in real-time with instant browser persistence (no account or backend required).
-- 📋 **One-Click Plaintext Export**: Export audit checklists and progress directly to your clipboard for pull requests, issue trackers, or documentation.
+- **100% Bilingual**: Instant language toggle between English and French across all checklists and UI.
+- **Light & Dark Themes**: Smooth theme switching between the Sage & Paper light mode and dark mode.
+- **Framework & Standard Tags**: Filter checklists by **OWASP Top 10**, **GDPR / RGPD**, **NIST CSF 2.0**, **ISO 27001**, and **CIS Controls**.
+- **15 Comprehensive Categories**: From Identity & Access to Cloud Security, DevSecOps, IoT, and Advanced Detection.
+- **Local Progress Persistence**: Check off requirements in real-time with instant browser persistence (no account or backend required).
+- **One-Click AI Agent Export**: Copy an actionable Markdown audit prompt directly to your clipboard so an AI coding agent can track and check off each requirement.
 
 ---
 
-## 🗂️ Supported Categories (15)
+## **Supported Categories (15)**
 
 1. **Identity & Access (`identite-acces`)**: Authentication, MFA, sessions, and access lifecycle.
 2. **Web Application Security (`securite-web`)**: Injection prevention, XSS, CSRF, and security headers.
@@ -42,7 +43,7 @@ SecureList is an open-source, bilingual (English & French) interactive cybersecu
 
 ---
 
-## 🛠️ Tech Stack
+## **Tech Stack**
 
 - **Framework**: React 18 with TypeScript
 - **Bundler & Tooling**: Vite
@@ -51,14 +52,14 @@ SecureList is an open-source, bilingual (English & French) interactive cybersecu
 
 ---
 
-## 🚀 Getting Started
+## **Getting Started**
 
-### Prerequisites
+### **Prerequisites**
 
 - Node.js (version 18 or higher)
 - npm or yarn
 
-### Installation & Local Run
+### **Installation & Local Run**
 
 ```bash
 # 1. Clone the repository
@@ -77,7 +78,7 @@ npm run build
 
 ---
 
-## 🤝 Contributing
+## **Contributing**
 
 Contributions are welcome! If you want to add or improve checklists in English or French:
 
@@ -89,6 +90,6 @@ Contributions are welcome! If you want to add or improve checklists in English o
 
 ---
 
-## 📄 License
+## **License**
 
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.

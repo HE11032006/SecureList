@@ -1,8 +1,8 @@
-# SecureList 🛡️
+# SecureList
 
 [English](README.md) | **Français**
 
-🔗 **Site en ligne** : [secure-list.vercel.app](https://secure-list.vercel.app/#/)
+**Site en ligne** : [securelist.euloge.me](https://securelist.euloge.me)
 
 SecureList est une plateforme open-source et bilingue (anglais & français) de checklists interactives pour la cybersécurité et la conformité numérique. Conçue pour les développeurs, fondateurs et praticiens de la sécurité, elle propose des parcours d'audit structurés et actionnables pour vérifier les obligations légales (RGPD, gestion des cookies) et le durcissement de la sécurité (OWASP Top 10, NIST CSF 2.0, ISO 27001, CIS Controls) avant une mise en production.
 
@@ -12,17 +12,18 @@ SecureList est une plateforme open-source et bilingue (anglais & français) de c
 
 ---
 
-## ✨ Fonctionnalités
+## **Fonctionnalités**
 
-- 🌐 **100 % bilingue** : bascule instantanée entre anglais et français, sur toutes les checklists et l'interface.
-- 🏷️ **Tags par norme/référentiel** : filtrez les checklists par **OWASP Top 10**, **RGPD**, **NIST CSF 2.0**, **ISO 27001** et **CIS Controls**.
-- 📋 **15 catégories complètes** : de l'identité & accès à la sécurité cloud, en passant par le DevSecOps, l'IoT et la détection avancée.
-- 💾 **Sauvegarde locale de la progression** : cochez les points en temps réel, persistance instantanée dans le navigateur (aucun compte ni backend requis).
-- 📋 **Export texte en un clic** : exportez une checklist et sa progression directement dans le presse-papier, pour une pull request, un ticket, ou de la documentation.
+- **100 % bilingue** : bascule instantanée entre anglais et français, sur toutes les checklists et l'interface.
+- **Thèmes clair & sombre** : transition fluide entre le mode clair Sauge & Papier et le mode sombre.
+- **Tags par norme/référentiel** : filtrez les checklists par **OWASP Top 10**, **RGPD**, **NIST CSF 2.0**, **ISO 27001** et **CIS Controls**.
+- **15 catégories complètes** : de l'identité & accès à la sécurité cloud, en passant par le DevSecOps, l'IoT et la détection avancée.
+- **Sauvegarde locale de la progression** : cochez les points en temps réel, persistance instantanée dans le navigateur (aucun compte ni backend requis).
+- **Copie pour agent IA en un clic** : copiez un prompt Markdown structuré dans votre presse-papier pour qu'un agent IA applique et coche chaque point sur votre projet.
 
 ---
 
-## 🗂️ Catégories couvertes (15)
+## **Catégories couvertes (15)**
 
 1. **Identité & Accès (`identite-acces`)** : authentification, MFA, sessions, cycle de vie des accès.
 2. **Sécurité des applications web (`securite-web`)** : prévention des injections, XSS, CSRF, en-têtes de sécurité.
@@ -42,7 +43,7 @@ SecureList est une plateforme open-source et bilingue (anglais & français) de c
 
 ---
 
-## 🛠️ Stack technique
+## **Stack technique**
 
 - **Framework** : React 18 avec TypeScript
 - **Bundler & outillage** : Vite
@@ -51,14 +52,14 @@ SecureList est une plateforme open-source et bilingue (anglais & français) de c
 
 ---
 
-## 🚀 Démarrage
+## **Démarrage**
 
-### Prérequis
+### **Prérequis**
 
 - Node.js (version 18 ou supérieure)
 - npm ou yarn
 
-### Installation & exécution locale
+### **Installation & exécution locale**
 
 ```bash
 # 1. Cloner le dépôt
@@ -77,7 +78,7 @@ npm run build
 
 ---
 
-## 🤝 Contribuer
+## **Contribuer**
 
 Les contributions sont les bienvenues ! Si vous voulez ajouter ou améliorer des checklists en anglais ou en français :
 
@@ -89,6 +90,6 @@ Les contributions sont les bienvenues ! Si vous voulez ajouter ou améliorer des
 
 ---
 
-## 📄 Licence
+## **Licence**
 
 Distribué sous licence **MIT**. Voir [`LICENSE`](LICENSE) pour plus d'informations.
