@@ -22,13 +22,13 @@ export function ChecklistCard({ checklist, category, index = 0 }: ChecklistCardP
     <a
       href={`#${href}`}
       style={{ animationDelay: `${Math.min(index * 25, 250)}ms` }}
-      className="group animate-fade-in-up flex w-full items-center gap-4 sm:gap-5 rounded-lg border border-line bg-surface p-6 sm:p-7 shadow-[0_2px_10px_rgb(24_29_26_/_0.05)] transition-colors duration-150 hover:border-line-strong hover:bg-surface-muted/40"
+      className="group animate-fade-in-up flex w-full items-center gap-4 sm:gap-5 rounded-lg border border-line bg-canvas p-6 sm:p-7"
     >
-      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-accent/30 bg-accent-soft text-accent-ink transition-colors group-hover:bg-accent group-hover:text-accent-fg group-hover:border-accent">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-accent/30 bg-accent-soft text-accent-ink">
         <Icon name={checklist.icon} size={26} strokeWidth={1.9} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-lg sm:text-xl font-extrabold leading-snug text-accent decoration-accent decoration-2 underline-offset-4 group-hover:underline">
+        <span className="block text-lg sm:text-xl font-extrabold leading-snug text-accent transition-colors duration-150 group-hover:text-fg">
           {checklist.title}
         </span>
         <span className="mt-2.5 flex flex-wrap items-center gap-2.5">
@@ -60,7 +60,7 @@ export function ChecklistCard({ checklist, category, index = 0 }: ChecklistCardP
       <Icon
         name="ArrowRight"
         size={20}
-        className="shrink-0 text-accent-ink transition-transform group-hover:translate-x-1"
+        className="shrink-0 text-accent-ink"
       />
     </a>
   );

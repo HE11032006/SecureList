@@ -74,11 +74,11 @@ export function HomePage() {
                 key={cat.id}
                 href={`#/${cat.id}`}
                 style={{ animationDelay: `${Math.min(i * 25, 250)}ms` }}
-                className="group animate-fade-in-up flex min-h-[250px] min-w-0 flex-col justify-between rounded-lg border border-line bg-surface p-6 shadow-[0_2px_10px_rgb(24_29_26_/_0.05)] transition-colors duration-150 hover:border-line-strong hover:bg-surface-muted/40"
+                className="group animate-fade-in-up flex min-h-[250px] min-w-0 flex-col justify-between rounded-lg border border-line bg-canvas p-6"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-md border border-accent/30 bg-accent-soft text-accent-ink transition-colors group-hover:bg-accent group-hover:text-accent-fg group-hover:border-accent">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-md border border-accent/30 bg-accent-soft text-accent-ink">
                       <Icon name={cat.icon} size={22} strokeWidth={1.9} />
                     </span>
                     <span className="audit-num rounded-md border border-accent/30 bg-surface px-3 py-1 text-sm font-bold text-accent-ink">
@@ -86,7 +86,7 @@ export function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-xl font-extrabold tracking-tight text-accent decoration-accent decoration-2 underline-offset-4 group-hover:underline">
+                  <h3 className="mt-5 text-xl font-extrabold tracking-tight text-accent transition-colors duration-150 group-hover:text-fg">
                     {label.name}
                   </h3>
                   <p className="mt-2 text-base leading-relaxed text-fg-soft">
@@ -94,18 +94,18 @@ export function HomePage() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line-strong/60 pt-4">
+                <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-4">
                   {items.slice(0, 2).map((cl) => (
                     <span
                       key={cl.slug}
-                      className="max-w-full truncate rounded-md border border-line bg-surface/90 px-3 py-1 text-sm font-medium text-fg-soft"
+                      className="max-w-full truncate rounded-md border border-line bg-surface/70 px-3 py-1 text-sm font-medium text-fg-soft"
                     >
                       {cl.title}
                     </span>
                   ))}
                   <span className="ml-auto inline-flex items-center gap-1.5 text-sm font-bold text-accent-ink">
                     {t("viewAll")}
-                    <Icon name="ArrowRight" size={15} className="transition-transform group-hover:translate-x-1" />
+                    <Icon name="ArrowRight" size={15} />
                   </span>
                 </div>
               </a>

@@ -124,7 +124,7 @@ export function CategoryPage({ category, checklists }: CategoryPageProps) {
             ))}
           </div>
         ) : (
-          <div className="rounded-lg border border-line-strong bg-card p-10 py-20 text-center">
+          <div className="rounded-lg border border-line bg-canvas p-10 py-20 text-center">
             <h2 className="text-xl font-bold text-fg">{t("noResultsFound")}</h2>
             <p className="mt-2 text-base text-fg-muted">{t("noResultsDesc")}</p>
             <button

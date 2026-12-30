@@ -184,7 +184,7 @@ export function BrowsePage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-lg border border-line-strong bg-card p-10 py-20 text-center">
+          <div className="rounded-lg border border-line bg-canvas p-10 py-20 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-accent/30 bg-accent-soft text-accent-ink">
               <Icon name="Search" size={24} />
             </div>
