@@ -1,91 +1,84 @@
 import { Logo } from "./Logo";
 import { CATEGORIES } from "../types";
 import { getChecklistsByCategory } from "../data";
-import { navigateTo } from "../router";
 import { useLanguage } from "../i18n/LanguageContext";
 import { categoryLabels } from "../i18n/categoryLabels";
 
 export function Footer() {
   const { lang, t } = useLanguage();
   const checklistsByCategory = getChecklistsByCategory(lang);
-  const goHome = () => navigateTo("/");
-  const goToChecklist = (category: string, slug: string) => {
-    navigateTo(`/${category}/${slug}`);
-  };
 
   return (
-    <footer className="mt-28 border-t border-[#e8e2d8] bg-[#faf8f4]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-        {/* Brand Row */}
-        <div className="pb-10 border-b border-[#e8e2d8] flex items-center justify-between flex-wrap gap-4">
-          <button
-            onClick={goHome}
-            className="flex items-center gap-2 group text-left"
-          >
-            <div className="flex h-8 w-8 items-center justify-center text-[#241d18] transition-transform group-hover:scale-110">
-              <Logo size={24} className="text-[#241d18]" />
-            </div>
-            <span className="text-[18px] font-bold tracking-tight text-[#241d18]">
-              SecureList
+    <footer className="footer-gradient mt-20 pt-6">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 lg:px-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-accent/25 pb-8">
+          <a href="#/" className="flex items-center gap-2.5 rounded-lg text-left">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-accent/35 bg-accent-soft text-accent-ink">
+              <Logo size={22} className="text-accent-ink" />
             </span>
-          </button>
-          <p className="text-xs text-[#8c7d71]">
-            {t("footerTagline")}
-          </p>
+            <span className="text-xl font-extrabold tracking-tight text-fg">SecureList</span>
+          </a>
+          <p className="text-sm font-medium text-fg-soft">{t("footerTagline")}</p>
         </div>
 
-        {/* Checklists Directory */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-8 pt-12 pb-14 border-b border-[#e8e2d8]">
+        <nav
+          aria-label={t("categories")}
+          className="grid grid-cols-2 gap-8 border-b border-accent/25 pb-12 pt-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5"
+        >
           {CATEGORIES.map((cat) => {
             const catLabel = categoryLabels[lang][cat.id]?.name ?? cat.name;
             const items = (checklistsByCategory[cat.id] ?? []).slice(0, 5);
             return (
               <div key={cat.id}>
-                <h3 className="text-[15px] font-bold text-[#241d18] mb-4">
-                  {catLabel}
-                </h3>
-                <ul className="space-y-2.5">
+                <h2 className="mb-3.5 flex items-center gap-2 text-[15px] font-extrabold text-fg">
+                  <span className="h-3.5 w-1 rounded-full bg-accent" aria-hidden="true" />
+                  <a
+                    href={`#/${cat.id}`}
+                    className="transition-colors hover:text-accent-ink hover:underline decoration-accent underline-offset-4"
+                  >
+                    {catLabel}
+                  </a>
+                </h2>
+                <ul className="space-y-2.5 pl-3">
                   {items.map((item) => (
                     <li key={item.slug}>
-                      <button
-                        onClick={() => goToChecklist(item.category, item.slug)}
-                        className="text-[13px] text-[#5e5147] hover:text-[#18120e] transition-colors text-left leading-snug hover:underline"
+                      <a
+                        href={`#/${item.category}/${item.slug}`}
+                        className="rounded text-sm font-medium leading-snug text-fg/80 transition-colors hover:text-accent-ink hover:underline decoration-accent underline-offset-4"
                       >
                         {item.title}
-                      </button>
+                      </a>
                     </li>
                   ))}
                 </ul>
               </div>
             );
           })}
-        </div>
+        </nav>
 
-        {/* Sub-footer Legal Bar (checklist.design style) */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8c7d71]">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span>© {new Date().getFullYear()} SecureList.</span>
+        <div className="flex flex-col items-center justify-between gap-4 pt-8 text-sm font-medium text-fg/80 sm:flex-row">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-semibold text-fg">© {new Date().getFullYear()} SecureList.</span>
             <span>{t("openSourceNotice")}</span>
           </div>
-
           <div className="flex items-center gap-6">
-            <button
-              onClick={() => navigateTo("/privacy")}
-              className="hover:text-[#241d18] transition-colors hover:underline"
+            <a
+              href="#/privacy"
+              className="font-semibold text-fg underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
             >
               {t("privacyPolicy")}
-            </button>
-            <button
-              onClick={() => navigateTo("/terms")}
-              className="hover:text-[#241d18] transition-colors hover:underline"
+            </a>
+            <a
+              href="#/terms"
+              className="font-semibold text-fg underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent-ink hover:decoration-accent"
             >
               {t("termsOfService")}
-            </button>
+            </a>
             <a
-              href="https://github.com"
+              href="https://github.com/HE11032006/SecureList"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#241d18] transition-colors hover:underline"
+              className="font-bold text-accent-ink underline decoration-accent underline-offset-4 transition-colors hover:text-fg"
             >
               GitHub
             </a>
