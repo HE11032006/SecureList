@@ -1,5 +1,4 @@
 import { Icon } from "../components/Icon";
-import { navigateTo } from "../router";
 import { useLanguage } from "../i18n/LanguageContext";
 
 export function NotFoundPage() {
@@ -7,22 +6,20 @@ export function NotFoundPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-20 sm:py-32 text-center">
-      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ink-100 text-ink-400">
-        <Icon name="FileQuestion" size={32} />
-      </div>
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight text-ink-900">
+      <span className="font-mono text-xs uppercase tracking-wider text-fg-muted">404</span>
+      <h1 className="mt-4 text-[clamp(2rem,3.5vw,2.75rem)] font-bold tracking-tight text-fg">
         {t("pageNotFound")}
       </h1>
-      <p className="mt-2 text-base text-ink-500 max-w-sm mx-auto">
+      <p className="mx-auto mt-3 max-w-sm text-base text-fg-soft">
         {t("pageNotFoundDesc")}
       </p>
-      <button
-        onClick={() => navigateTo("/")}
-        className="mt-6 inline-flex items-center gap-2 rounded-lg bg-ink-900 px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-ink-800 active:scale-[0.98]"
+      <a
+        href="#/"
+        className="mt-7 inline-flex items-center gap-2 rounded-xl border border-black/10 bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm hover:opacity-90"
       >
-        <Icon name="ArrowLeft" size={16} />
+        <Icon name="ArrowLeft" size={16} className="text-accent-fg" />
         {t("backToHome")}
-      </button>
+      </a>
     </div>
   );
 }
