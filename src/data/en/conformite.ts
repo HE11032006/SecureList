@@ -1,4 +1,4 @@
-import type { Checklist } from "../types";
+import type { Checklist } from "../../types";
 
 export const conformiteChecklists: Checklist[] = [
   {

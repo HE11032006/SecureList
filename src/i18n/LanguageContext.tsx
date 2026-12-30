@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import type { CategoryId, Checklist, Lang } from "../types";
 import { strings } from "./strings";
@@ -29,6 +29,23 @@ function getInitialLang(): Lang {
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(getInitialLang);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.title =
+      lang === "fr"
+        ? "SecureList : Ne laissez aucun détail juridique au hasard"
+        : "SecureList: Leave no legal detail to chance";
+    const description = document.querySelector('meta[name="description"]');
+    if (description) {
+      description.setAttribute(
+        "content",
+        lang === "fr"
+          ? "Checklists interactives de cybersécurité et conformité RGPD pour audits avant mise en production."
+          : "Interactive cybersecurity and GDPR compliance checklists to audit before shipping to production.",
+      );
+    }
+  }, [lang]);
+
   const setLang = (next: Lang) => {
     setLangState(next);
     if (typeof window !== "undefined") {
@@ -49,7 +66,6 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       getChecklist: (category: string, slug: string) => getChecklist(lang, category, slug),
       getRelatedChecklists: (checklist: Checklist) => getRelatedChecklists(lang, checklist),
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
 
   return (
