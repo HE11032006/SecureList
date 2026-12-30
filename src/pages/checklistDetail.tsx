@@ -253,7 +253,7 @@ export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
                 {item.description}
               </span>
               {item.tip && !isChecked && (
-                <span className="mt-3.5 flex items-start gap-2.5 rounded-xl border border-warning-fg/25 bg-warning-bg px-4 py-3 text-sm sm:text-[0.9375rem] leading-relaxed text-warning-fg">
+                <span className="mt-3.5 flex items-start gap-2.5 rounded-lg border border-fg/50 bg-canvas px-4 py-3 text-sm sm:text-[0.9375rem] font-bold leading-relaxed text-fg">
                   <Icon name="Clock" size={16} className="mt-0.5 shrink-0" />
                   <span>{item.tip}</span>
                 </span>
@@ -282,7 +282,7 @@ export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
           {/* Compact Laws-of-UX inspired summary & progress card with Terracotta accent bar */}
           <section
             aria-label={checklist.title}
-            className="animate-fade-in-up rounded-lg border border-line-strong border-t-[4px] border-t-accent bg-surface p-6 shadow-[0_2px_10px_rgb(24_29_26_/_0.05)] sm:p-8"
+            className="animate-fade-in-up rounded-lg border border-line bg-canvas p-6 sm:p-8"
           >
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
               <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-accent/35 bg-accent text-accent-fg shadow-sm">
@@ -405,7 +405,7 @@ export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
       <div className="mx-auto w-full max-w-[1440px] px-4 pb-16 pt-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Main checklist card */}
-          <div className="lg:col-span-8 xl:col-span-9 rounded-lg border border-line-strong bg-surface p-6 sm:p-10">
+          <div className="lg:col-span-8 xl:col-span-9 rounded-lg border border-line bg-canvas p-6 sm:p-10">
             {focusMode && checklist.items[currentIndex] ? (
               <div>
                 <p className="text-sm font-bold uppercase tracking-wider text-accent-ink" role="status" aria-live="polite">
@@ -443,7 +443,7 @@ export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
 
           {/* Sidebar widgets */}
           <aside className="space-y-6 lg:col-span-4 xl:col-span-3 lg:sticky lg:top-24" aria-label={t("exportTools")}>
-            <div className="rounded-lg border border-line-strong border-t-[3px] border-t-accent bg-card p-6" data-no-print>
+            <div className="rounded-lg border border-line bg-canvas p-6" data-no-print>
               <h2 className="mb-4 text-xs font-bold uppercase tracking-wider text-accent-ink">
                 {t("exportTools")}
               </h2>
@@ -472,7 +472,7 @@ export function ChecklistDetail({ checklist }: ChecklistDetailProps) {
             </div>
 
             {related.length > 0 && (
-              <div className="rounded-lg border border-line-strong border-t-[3px] border-t-accent/70 bg-card p-6" data-no-print>
+              <div className="rounded-lg border border-line bg-canvas p-6" data-no-print>
                 <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-accent-ink">
                   {t("related")}
                 </h2>
