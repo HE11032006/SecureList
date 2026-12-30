@@ -2,6 +2,103 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   SecureList · Editorial "Vert sauge & Papier" + Terracotta Theme
+   Soft sage-white canvas, tinted cards, warm terracotta secondary accent.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --canvas: 247 248 245;        /* #F7F8F5 - soft sage-white paper */
+  --surface: 255 255 255;       /* #FFFFFF - clean inner surface */
+  --surface-muted: 229 233 226; /* #E5E9E2 - hover / muted surface */
+  --card: 235 238 231;          /* #EBEEE7 - tinted card surface */
+  --ink: 24 29 26;              /* #181D1A - deep forest-charcoal */
+  --ink-soft: 58 67 61;         /* #3A433D - high contrast secondary text */
+  --ink-muted: 94 104 97;       /* #5E6861 - accessible muted text */
+  --border: 204 210 200;        /* #CCD2C8 - crisp subtle border */
+  --border-strong: 158 167 154; /* #9EA79A - stronger border for inputs/cards */
+
+  --sage: 67 99 79;             /* #43634F - primary sage identity */
+  --sage-soft: 217 228 220;     /* #D9E4DC - soft sage chip/icon bg */
+
+  /* Permanent secondary accent: Terracotta (#C46548) */
+  --accent: 196 101 72;
+  --accent-fg: 255 255 255;
+  --accent-soft: 245 221 213;   /* #F5DDD5 - soft terracotta tint */
+  --accent-ink: 152 63 38;      /* #983F26 - high-contrast terracotta text */
+
+  --hero-from: 237 196 182;     /* warm terracotta blush at top */
+  --hero-mid: 245 237 232;      /* soft warm paper midpoint */
+  --hero-to: 247 248 245;       /* seamless blend into --canvas */
+
+  --ring: 196 101 72;
+  --success-bg: 216 235 222;
+  --success-fg: 24 71 42;
+  --warning-bg: 252 241 204;
+  --warning-fg: 112 76 8;
+
+  --tone-bg: 235 238 231;
+  --tone-border: 204 210 200;
+  --tone-icon: 245 221 213;
+  --tone-fg: 152 63 38;
+}
+
+[data-theme="dark"] {
+  --canvas: 20 23 21;           /* #141715 - deep forest-charcoal */
+  --surface: 30 35 32;          /* #1E2320 - elevated dark card surface */
+  --surface-muted: 40 46 42;    /* #282E2A - hover / muted surface */
+  --card: 28 32 29;             /* #1C201D - soft dark card */
+  --ink: 243 244 240;           /* #F3F4F0 - crisp warm paper ink */
+  --ink-soft: 194 201 196;      /* #C2C9C4 - high contrast secondary text */
+  --ink-muted: 146 155 148;     /* #929B94 - accessible muted text */
+  --border: 52 60 55;           /* #343C37 - subtle dark border */
+  --border-strong: 78 88 81;    /* #4E5851 - stronger border */
+
+  --sage: 118 163 134;          /* #76A386 - luminous sage on dark */
+  --sage-soft: 34 48 39;        /* #223027 */
+
+  --accent: 209 114 84;         /* #D17254 - warm terracotta on dark */
+  --accent-fg: 255 255 255;
+  --accent-soft: 58 34 27;      /* #3A221B */
+  --accent-ink: 235 148 121;    /* #EB9479 - readable terracotta text */
+
+  --hero-from: 56 33 26;        /* #38211A - warm terracotta dusk */
+  --hero-mid: 28 24 22;         /* #1C1816 */
+  --hero-to: 20 23 21;
+
+  --ring: 209 114 84;
+  --success-bg: 26 52 36;
+  --success-fg: 167 232 190;
+  --warning-bg: 58 44 18;
+  --warning-fg: 250 214 118;
+
+  --tone-bg: 30 35 32;
+  --tone-border: 52 60 55;
+  --tone-icon: 58 34 27;
+  --tone-fg: 235 148 121;
+}
+
+[data-contrast="high"] {
+  --canvas: 255 255 255;
+  --surface: 255 255 255;
+  --surface-muted: 240 240 238;
+  --card: 245 245 242;
+  --ink: 0 0 0;
+  --ink-soft: 20 20 20;
+  --ink-muted: 56 56 56;
+  --border: 0 0 0;
+  --border-strong: 0 0 0;
+  --ring: 0 0 0;
+  --success-bg: 212 244 221;
+  --success-fg: 12 68 32;
+  --warning-bg: 255 243 196;
+  --warning-fg: 92 58 0;
+}
+
+[data-text-size="normal"] { font-size: 16px; }
+[data-text-size="large"] { font-size: 18px; }
+[data-text-size="xlarge"] { font-size: 20px; }
+
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
@@ -12,30 +109,150 @@ html {
 body {
   font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-  background-color: #fbfaf6;
-  color: #171717;
+  font-size: 1rem;
+  line-height: 1.6;
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
 }
 
-.font-serif {
-  font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+h1, h2, h3, h4, button, input, kbd {
+  font-family: inherit;
+}
+h1, h2, h3 {
+  font-synthesis: none;
+  text-wrap: balance;
+}
+
+.audit-num {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Seamless top hero wash that continues directly from the header and melts into --canvas */
+.hero-gradient {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--hero-from) / 0.92) 0%,
+    rgb(var(--hero-from) / 0.55) 32%,
+    rgb(var(--hero-mid) / 0.8) 68%,
+    rgb(var(--canvas)) 100%
+  );
+}
+
+/* Seamless top wash for inner pages (Browse, Category, Detail) */
+.page-header-gradient {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--hero-from) / 0.92) 0%,
+    rgb(var(--hero-from) / 0.25) 45%,
+    rgb(var(--canvas)) 100%
+  );
+}
+
+/* Cohesive reversed gradient for the footer */
+.footer-gradient {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--canvas)) 0%,
+    rgb(var(--hero-mid) / 0.72) 50%,
+    rgb(var(--hero-from) / 0.82) 100%
+  );
 }
 
 ::selection {
-  background-color: #171717;
-  color: #ffffff;
+  background-color: rgb(var(--accent));
+  color: rgb(var(--accent-fg));
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+[class*="outline-none"]:focus-visible {
+  outline: 2px solid rgb(var(--ring)) !important;
+  outline-offset: 2px !important;
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 9999px;
+  background-color: rgb(var(--ink));
+  color: rgb(var(--canvas));
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgb(var(--ink) / 0.18);
+  transition: transform 0.15s ease;
 }
-::-webkit-scrollbar-thumb {
-  background: #d6d3d1;
-  border-radius: 8px;
+.skip-link:focus {
+  transform: translateY(0);
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+
+.tone-surface { background-color: rgb(var(--tone-bg)); }
+.tone-border { border-color: rgb(var(--tone-border)); }
+.tone-icon { background-color: rgb(var(--tone-icon)); color: rgb(var(--tone-fg)); }
+.tone-fg { color: rgb(var(--tone-fg)); }
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-lang-switch {
+  animation: lang-switch 0.24s ease-out both;
+}
+@keyframes lang-switch {
+  from { opacity: 0.45; transform: translateY(2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-fade-in-up,
+  .animate-page-enter,
+  .animate-lang-switch { opacity: 1 !important; transform: none !important; }
+}
+
+[data-motion="reduce"] { scroll-behavior: auto; }
+[data-motion="reduce"] *,
+[data-motion="reduce"] *::before,
+[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+[data-motion="reduce"] .animate-fade-in-up,
+[data-motion="reduce"] .animate-page-enter,
+[data-motion="reduce"] .animate-lang-switch {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(var(--border-strong)); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--accent)); }
+
+@media print {
+  header, footer, [data-no-print] { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; }
+  .break-inside-avoid { break-inside: avoid; }
 }
