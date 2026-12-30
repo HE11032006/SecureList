@@ -21,17 +21,17 @@
   --sage: 67 99 79;             /* #43634F - primary sage identity */
   --sage-soft: 217 228 220;     /* #D9E4DC - soft sage chip/icon bg */
 
-  /* Permanent secondary accent: Terracotta (#C46548) */
-  --accent: 196 101 72;
-  --accent-fg: 255 255 255;
-  --accent-soft: 245 221 213;   /* #F5DDD5 - soft terracotta tint */
-  --accent-ink: 152 63 38;      /* #983F26 - high-contrast terracotta text */
+  /* Permanent secondary accent: Sauge (#80A48E) */
+  --accent: 128 164 142;
+  --accent-fg: 24 29 26;
+  --accent-soft: 224 236 228;
+  --accent-ink: 67 104 82;
 
-  --hero-from: 237 196 182;     /* warm terracotta blush at top */
-  --hero-mid: 245 237 232;      /* soft warm paper midpoint */
-  --hero-to: 247 248 245;       /* seamless blend into --canvas */
+  --hero-from: 214 230 220;
+  --hero-mid: 238 244 240;
+  --hero-to: 247 248 245;
 
-  --ring: 196 101 72;
+  --ring: 128 164 142;
   --success-bg: 216 235 222;
   --success-fg: 24 71 42;
   --warning-bg: 252 241 204;
@@ -39,8 +39,8 @@
 
   --tone-bg: 235 238 231;
   --tone-border: 204 210 200;
-  --tone-icon: 245 221 213;
-  --tone-fg: 152 63 38;
+  --tone-icon: 224 236 228;
+  --tone-fg: 67 104 82;
 }
 
 [data-theme="dark"] {
@@ -54,19 +54,20 @@
   --border: 52 60 55;           /* #343C37 - subtle dark border */
   --border-strong: 78 88 81;    /* #4E5851 - stronger border */
 
-  --sage: 118 163 134;          /* #76A386 - luminous sage on dark */
-  --sage-soft: 34 48 39;        /* #223027 */
+  --sage: 140 178 154;
+  --sage-soft: 32 48 38;
 
-  --accent: 209 114 84;         /* #D17254 - warm terracotta on dark */
-  --accent-fg: 255 255 255;
-  --accent-soft: 58 34 27;      /* #3A221B */
-  --accent-ink: 235 148 121;    /* #EB9479 - readable terracotta text */
+  /* Permanent secondary accent (Dark mode): Sauge (#8CB29A) */
+  --accent: 140 178 154;
+  --accent-fg: 20 23 21;
+  --accent-soft: 32 48 38;
+  --accent-ink: 164 202 178;
 
-  --hero-from: 56 33 26;        /* #38211A - warm terracotta dusk */
-  --hero-mid: 28 24 22;         /* #1C1816 */
+  --hero-from: 30 44 35;
+  --hero-mid: 23 28 25;
   --hero-to: 20 23 21;
 
-  --ring: 209 114 84;
+  --ring: 140 178 154;
   --success-bg: 26 52 36;
   --success-fg: 167 232 190;
   --warning-bg: 58 44 18;
@@ -74,8 +75,8 @@
 
   --tone-bg: 30 35 32;
   --tone-border: 52 60 55;
-  --tone-icon: 58 34 27;
-  --tone-fg: 235 148 121;
+  --tone-icon: 32 48 38;
+  --tone-fg: 164 202 178;
 }
 
 [data-contrast="high"] {
@@ -215,6 +216,18 @@ h1, h2, h3 {
 @keyframes lang-switch {
   from { opacity: 0.45; transform: translateY(2px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth theme transition without reloading/snapping */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

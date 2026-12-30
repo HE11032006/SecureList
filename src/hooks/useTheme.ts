@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "securelist:theme";
 
 export function useTheme() {
+  const timerRef = useRef<number | null>(null);
   const [theme, setTheme] = useState<Theme>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY) as Theme | null;
@@ -24,7 +25,22 @@ export function useTheme() {
     }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    root.classList.add("theme-transition");
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => {
+      root.classList.remove("theme-transition");
+    }, 400);
+
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
 
   return { theme, setTheme, toggleTheme };
 }
