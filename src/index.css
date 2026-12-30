@@ -218,7 +218,14 @@ h1, h2, h3 {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Smooth theme transition without reloading/snapping */
+/* Smooth theme transition using View Transitions API (crossfades gradients too) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 360ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fallback for browsers without View Transitions */
 html.theme-transition,
 html.theme-transition *,
 html.theme-transition *::before,

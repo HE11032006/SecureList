@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "securelist:theme";
+
+type DocumentWithTransition = Document & {
+  startViewTransition?: (callback: () => void) => {
+    finished: Promise<void>;
+  };
+};
 
 export function useTheme() {
   const timerRef = useRef<number | null>(null);
@@ -32,14 +39,29 @@ export function useTheme() {
   }, []);
 
   const toggleTheme = () => {
+    const next: Theme = theme === "light" ? "dark" : "light";
     const root = document.documentElement;
+    const reduceMotion =
+      root.getAttribute("data-motion") === "reduce" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const doc = document as DocumentWithTransition;
+    if (!reduceMotion && typeof doc.startViewTransition === "function") {
+      doc.startViewTransition(() => {
+        root.setAttribute("data-theme", next);
+        flushSync(() => {
+          setTheme(next);
+        });
+      });
+      return;
+    }
+
     root.classList.add("theme-transition");
     if (timerRef.current) window.clearTimeout(timerRef.current);
     timerRef.current = window.setTimeout(() => {
       root.classList.remove("theme-transition");
     }, 400);
-
-    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+    setTheme(next);
   };
 
   return { theme, setTheme, toggleTheme };
