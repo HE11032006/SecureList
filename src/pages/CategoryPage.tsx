@@ -3,8 +3,8 @@ import { Icon } from "../components/Icon";
 import { ChecklistCard } from "../components/ChecklistCard";
 import type { Category, Checklist } from "../types";
 import { CATEGORIES } from "../types";
-import { navigateTo } from "../router";
 import { useLanguage } from "../i18n/LanguageContext";
+import { cn } from "../lib/utils";
 
 interface CategoryPageProps {
   category: Category;
@@ -13,7 +13,7 @@ interface CategoryPageProps {
 
 export function CategoryPage({ category, checklists }: CategoryPageProps) {
   const [search, setSearch] = useState("");
-  const { t, categoryLabel, checklistsByCategory } = useLanguage();
+  const { t, categoryLabel } = useLanguage();
 
   const q = search.trim().toLowerCase();
   const filtered = checklists.filter(
@@ -29,82 +29,91 @@ export function CategoryPage({ category, checklists }: CategoryPageProps) {
   );
 
   return (
-    <div className="min-h-[85vh] py-8 sm:py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Category Pills Bar */}
-        <div className="flex flex-wrap items-center gap-2.5 pb-8 sm:pb-12">
-          <button
-            onClick={() => navigateTo("/browse")}
-            className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium bg-[#eae3d8] text-[#382d25] hover:bg-[#ded6c8] transition-colors"
+    <div className="min-h-[85vh]">
+      <div className="page-header-gradient pb-4 pt-8 sm:pt-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          {/* Category pill bar */}
+          <nav
+            aria-label={t("categories")}
+            className="flex flex-wrap items-center gap-2 border-b border-line pb-5"
           >
-            {t("all")}
-          </button>
-          {CATEGORIES.map((cat) => {
-            const isActive = category.id === cat.id;
-            const count = (checklistsByCategory[cat.id] ?? []).length;
-            const label = categoryLabel(cat.id);
-            return (
-              <button
-                key={cat.id}
-                onClick={() => navigateTo(`/${cat.id}`)}
-                className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-all ${
-                  isActive
-                    ? "bg-[#241d18] text-[#fdfcf9] shadow-sm"
-                    : "bg-[#eae3d8] text-[#382d25] hover:bg-[#ded6c8]"
-                }`}
-              >
-                <span>{label.name}</span>
-                <span
-                  className={`text-xs tabular-nums ${
-                    isActive ? "text-[#d8cfc4]" : "text-[#7a6b5f]"
-                  }`}
+            <a
+              href="#/browse"
+              className="rounded-full border border-line-strong bg-surface/90 px-4 py-2 text-sm sm:text-base font-semibold text-fg-soft transition-colors hover:border-accent hover:text-accent-ink"
+            >
+              {t("all")}
+            </a>
+            {CATEGORIES.map((cat) => {
+              const isActive = category.id === cat.id;
+              const label = categoryLabel(cat.id);
+              return (
+                <a
+                  key={cat.id}
+                  href={`#/${cat.id}`}
+                  aria-current={isActive ? "page" : undefined}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm sm:text-base font-semibold transition-colors",
+                    isActive
+                      ? "border-accent bg-accent text-accent-fg shadow-sm"
+                      : "border-line-strong bg-surface/90 text-fg-soft hover:border-accent hover:text-accent-ink",
+                  )}
                 >
-                  {count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                  {label.name}
+                </a>
+              );
+            })}
+          </nav>
 
-        {/* Title + Search Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#241d18]">
-              {category.name}
-            </h1>
-            <p className="mt-1 text-sm text-[#63564d]">
-              {category.tagline} · {filtered.length} checklist{filtered.length !== 1 ? "s" : ""}
-            </p>
+          <div key={category.id} className="animate-page-enter flex flex-col gap-6 py-10 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-accent/35 bg-accent text-accent-fg shadow-sm">
+                <Icon name={category.icon} size={26} />
+              </span>
+              <div>
+                <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold leading-tight tracking-tight text-accent">
+                  {category.name}
+                </h1>
+                <p className="mt-2 max-w-[65ch] text-base leading-relaxed text-fg-soft sm:text-lg" role="status" aria-live="polite">
+                  {category.tagline}
+                </p>
+              </div>
+            </div>
+
+            <div className="relative w-full sm:w-80">
+              <label htmlFor="category-search" className="sr-only">
+                {t("searchChecklists")}
+              </label>
+              <Icon
+                name="Search"
+                size={18}
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-accent-ink"
+              />
+              <input
+                id="category-search"
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={`${t("search")} ${category.name.toLowerCase()}...`}
+                className="h-12 w-full rounded-lg border border-line-strong bg-surface pl-11 pr-11 text-base text-fg placeholder:text-fg-muted shadow-sm transition-all focus:border-accent focus:ring-2 focus:ring-focus/30"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  aria-label={t("clearSearch")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-fg-muted hover:bg-surface-muted hover:text-fg"
+                >
+                  <Icon name="X" size={16} />
+                </button>
+              )}
+            </div>
           </div>
-
-          {/* Search bar pill */}
-          <div className="relative w-full sm:w-80">
-            <Icon
-              name="Search"
-              size={16}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8a7b6f] pointer-events-none"
-            />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={`${t("search")} ${category.name.toLowerCase()}...`}
-              className="w-full rounded-2xl border border-[#d8cfc2] bg-[#eae3d8]/60 hover:bg-[#eae3d8]/90 focus:bg-white py-2.5 pl-11 pr-10 text-sm text-[#241d18] placeholder:text-[#8a7b6f] outline-none transition-all focus:border-[#241d18] focus:ring-2 focus:ring-[#241d18]/5 shadow-sm"
-            />
-            {search && (
-              <button
-                onClick={() => setSearch("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8a7b6f] hover:text-[#241d18]"
-              >
-                <Icon name="X" size={14} />
-              </button>
-            )}
-          </div>
         </div>
+      </div>
 
-        {/* Results Grid - 4 columns */}
+      <div key={`grid-${category.id}`} className="animate-page-enter mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 lg:px-10">
         {filtered.length > 0 ? (
-          <div className="grid gap-3.5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {filtered.map((cl, i) => (
               <ChecklistCard
                 key={`${cl.category}-${cl.slug}`}
@@ -115,16 +124,13 @@ export function CategoryPage({ category, checklists }: CategoryPageProps) {
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white/70 rounded-3xl border border-[#e8e2d8] p-8">
-            <h3 className="text-lg font-semibold text-[#241d18]">
-              {t("noResultsFound")}
-            </h3>
-            <p className="mt-1 text-sm text-[#63564d]">
-              {t("noResultsDesc")}
-            </p>
+          <div className="rounded-lg border border-line-strong bg-card p-10 py-20 text-center">
+            <h2 className="text-xl font-bold text-fg">{t("noResultsFound")}</h2>
+            <p className="mt-2 text-base text-fg-muted">{t("noResultsDesc")}</p>
             <button
+              type="button"
               onClick={() => setSearch("")}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#241d18] px-5 py-2 text-sm font-medium text-[#fdfcf9]"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm hover:bg-accent-ink"
             >
               {t("clearSearch")}
             </button>

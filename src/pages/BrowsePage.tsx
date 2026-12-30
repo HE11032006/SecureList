@@ -4,13 +4,10 @@ import { ChecklistCard } from "../components/ChecklistCard";
 import { CATEGORIES } from "../types";
 import { useLanguage } from "../i18n/LanguageContext";
 import { TAG_DEFINITIONS, getChecklistTags } from "../data/tags";
+import { cn } from "../lib/utils";
 
-interface BrowsePageProps {
-  searchQuery: string;
-  onSearch: (q: string) => void;
-}
-
-export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
+export function BrowsePage() {
+  const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [activeTag, setActiveTag] = useState<string>("all");
   const { lang, t, categoryLabel, allChecklists, checklistsByCategory } = useLanguage();
@@ -18,11 +15,9 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
   const q = searchQuery.trim().toLowerCase();
 
   const filtered = allChecklists.filter((cl) => {
-    const matchesCat =
-      activeCategory === "all" || cl.category === activeCategory;
+    const matchesCat = activeCategory === "all" || cl.category === activeCategory;
     const checklistTags = getChecklistTags(cl.category, cl.slug);
-    const matchesTag =
-      activeTag === "all" || checklistTags.some((tag) => tag.id === activeTag);
+    const matchesTag = activeTag === "all" || checklistTags.some((tag) => tag.id === activeTag);
     const matchesQuery =
       !q ||
       cl.title.toLowerCase().includes(q) ||
@@ -51,108 +46,135 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
       : (currentCategoryObj ? categoryLabel(currentCategoryObj.id).name : t("browse"));
 
   return (
-    <div className="min-h-[85vh] py-8 sm:py-12">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Category Pills Bar */}
-        <div className="flex flex-wrap items-center gap-2 pb-4">
-          {categoryTabs.map((tab) => {
-            const isActive = activeCategory === tab.id;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveCategory(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
-                  isActive
-                    ? "bg-[#241d18] text-[#fdfcf9] shadow-sm"
-                    : "bg-[#eae3d8] text-[#382d25] hover:bg-[#ded6c8]"
-                }`}
-              >
-                <span>{tab.name}</span>
-                <span
-                  className={`text-xs tabular-nums ${
-                    isActive ? "text-[#d8cfc4]" : "text-[#7a6b5f]"
-                  }`}
-                >
-                  {tab.count}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Framework Tags Filter Bar */}
-        <div className="flex flex-wrap items-center gap-2 pb-8 sm:pb-12 pt-2 border-b border-[#e8e2d8] mb-8">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#8c7d71] mr-1">
-            Tags:
-          </span>
-          <button
-            onClick={() => setActiveTag("all")}
-            className={`text-xs font-semibold px-3 py-1 rounded-full border transition-all ${
-              activeTag === "all"
-                ? "bg-[#241d18] text-white border-[#241d18]"
-                : "bg-white text-[#5e5147] border-[#d8cfc2] hover:bg-[#faf7f2]"
-            }`}
+    <div className="min-h-[85vh]">
+      <div className="page-header-gradient pb-4 pt-8 sm:pt-10">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10">
+          {/* Category pill bar */}
+          <div
+            role="group"
+            aria-label={t("categories")}
+            className="flex flex-wrap items-center gap-2 border-b border-line pb-5"
           >
-            {t("all")}
-          </button>
-          {TAG_DEFINITIONS.map((tag) => {
-            const isActive = activeTag === tag.id;
-            return (
-              <button
-                key={tag.id}
-                onClick={() => setActiveTag(isActive ? "all" : tag.id)}
-                className={`text-xs font-semibold px-3 py-1 rounded-full border transition-all ${
-                  isActive
-                    ? "bg-[#241d18] text-white border-[#241d18] shadow-xs"
-                    : `${tag.color} hover:opacity-90`
-                }`}
-              >
-                {tag.name[lang]}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Title + Search Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#241d18]">
-              {currentTitle}
-            </h1>
-            <p className="mt-1 text-sm text-[#63564d]">
-              {filtered.length} {t("checklistsAvailable")}
-              {q && ` ${t("of")} "${searchQuery}"`}
-            </p>
+            {categoryTabs.map((tab) => {
+              const isActive = activeCategory === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveCategory(tab.id)}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm sm:text-base font-semibold transition-colors",
+                    isActive
+                      ? "border-accent bg-accent text-accent-fg shadow-sm"
+                      : "border-line-strong bg-surface/90 text-fg-soft hover:border-accent hover:text-accent-ink",
+                  )}
+                >
+                  <span>{tab.name}</span>
+                  <span
+                    className={cn(
+                      "audit-num text-xs sm:text-sm",
+                      isActive ? "text-accent-fg/85" : "text-fg-muted",
+                    )}
+                  >
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Search bar pill */}
-          <div className="relative w-full sm:w-80">
-            <Icon
-              name="Search"
-              size={16}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-[#8a7b6f] pointer-events-none"
-            />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => onSearch(e.target.value)}
-              placeholder={t("searchChecklists")}
-              className="w-full rounded-2xl border border-[#d8cfc2] bg-[#eae3d8]/60 hover:bg-[#eae3d8]/90 focus:bg-white py-2.5 pl-11 pr-10 text-sm text-[#241d18] placeholder:text-[#8a7b6f] outline-none transition-all focus:border-[#241d18] focus:ring-2 focus:ring-[#241d18]/5 shadow-sm"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => onSearch("")}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8a7b6f] hover:text-[#241d18]"
-              >
-                <Icon name="X" size={14} />
-              </button>
-            )}
+          {/* Framework tags filter bar */}
+          <div
+            role="group"
+            aria-label={t("frameworks")}
+            className="flex flex-wrap items-center gap-2 border-b border-line pb-6 pt-4"
+          >
+            <span className="mr-2 text-xs font-bold uppercase tracking-wider text-accent-ink">
+              {t("frameworks")}
+            </span>
+            <button
+              type="button"
+              aria-pressed={activeTag === "all"}
+              onClick={() => setActiveTag("all")}
+              className={cn(
+                "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
+                activeTag === "all"
+                  ? "border-accent bg-accent text-accent-fg shadow-sm"
+                  : "border-line-strong bg-surface/90 text-fg-soft hover:border-accent hover:text-accent-ink",
+              )}
+            >
+              {t("all")}
+            </button>
+            {TAG_DEFINITIONS.map((tag) => {
+              const isActive = activeTag === tag.id;
+              return (
+                <button
+                  key={tag.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => setActiveTag(isActive ? "all" : tag.id)}
+                  className={cn(
+                    "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
+                    isActive
+                      ? "border-accent bg-accent text-accent-fg shadow-sm"
+                      : "border-line-strong bg-surface/90 text-fg-soft hover:border-accent hover:text-accent-ink",
+                  )}
+                >
+                  {tag.name[lang]}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Title + enlarged search */}
+          <div className="flex flex-col justify-between gap-5 py-8 sm:flex-row sm:items-end">
+            <div key={`${activeCategory}:${activeTag}`} className="animate-page-enter">
+              <h1 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-tight text-fg">
+                {currentTitle}
+              </h1>
+              <p className="mt-1.5 text-base font-medium text-fg-soft" role="status" aria-live="polite">
+                <span className="font-bold text-accent-ink">{t("resultsCount").replace("{count}", String(filtered.length))}</span> ·{" "}
+                {t("checklistsAvailable")}
+                {q && ` — "${searchQuery}"`}
+              </p>
+            </div>
+
+            <div className="relative w-full sm:w-96">
+              <label htmlFor="browse-search" className="sr-only">
+                {t("searchChecklists")}
+              </label>
+              <Icon
+                name="Search"
+                size={18}
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-accent-ink"
+              />
+              <input
+                id="browse-search"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t("searchChecklists")}
+                className="h-12 w-full rounded-lg border border-line-strong bg-surface pl-11 pr-11 text-base text-fg placeholder:text-fg-muted shadow-sm transition-all focus:border-accent focus:ring-2 focus:ring-focus/30"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  aria-label={t("clearSearch")}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-fg-muted hover:bg-surface-muted hover:text-fg"
+                >
+                  <Icon name="X" size={16} />
+                </button>
+              )}
+            </div>
           </div>
         </div>
+      </div>
 
-        {/* Results Grid - 4 columns */}
+      <div key={`results-${activeCategory}:${activeTag}`} className="animate-page-enter mx-auto max-w-[1440px] px-4 pb-16 pt-6 sm:px-6 lg:px-10">
         {filtered.length > 0 ? (
-          <div className="grid gap-3.5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((cl, i) => (
               <ChecklistCard
                 key={`${cl.category}-${cl.slug}`}
@@ -162,25 +184,26 @@ export function BrowsePage({ searchQuery, onSearch }: BrowsePageProps) {
             ))}
           </div>
         ) : (
-          <div className="text-center py-20 bg-white/70 rounded-3xl border border-[#e8e2d8] p-8">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#eae3d8] text-[#382d25]">
+          <div className="rounded-lg border border-line-strong bg-card p-10 py-20 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-accent/30 bg-accent-soft text-accent-ink">
               <Icon name="Search" size={24} />
             </div>
-            <h3 className="mt-4 text-lg font-semibold text-[#241d18]">
+            <h2 className="mt-4 text-xl font-bold text-fg">
               {t("noChecklistsFound")}
-            </h3>
-            <p className="mt-1 text-sm text-[#63564d] max-w-sm mx-auto">
+            </h2>
+            <p className="mx-auto mt-2 max-w-sm text-base text-fg-muted">
               {t("tryDifferent")}
             </p>
             <button
+              type="button"
               onClick={() => {
-                onSearch("");
+                setSearchQuery("");
                 setActiveCategory("all");
                 setActiveTag("all");
               }}
-              className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#241d18] px-5 py-2 text-sm font-medium text-[#fdfcf9] transition-all hover:bg-[#1a1410]"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border border-accent bg-accent px-6 py-3 text-base font-bold text-accent-fg shadow-sm hover:bg-accent-ink"
             >
-              <Icon name="RotateCcw" size={14} />
+              <Icon name="RotateCcw" size={16} />
               {t("resetFilters")}
             </button>
           </div>

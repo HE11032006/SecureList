@@ -1,8 +1,9 @@
 import { Icon } from "./Icon";
 import type { Checklist, Category } from "../types";
-import { navigateTo } from "../router";
 import { getChecklistTags } from "../data/tags";
 import { useLanguage } from "../i18n/LanguageContext";
+import { getChecklistProgress, useProgressVersion } from "../lib/progress";
+import { cn } from "../lib/utils";
 
 interface ChecklistCardProps {
   checklist: Checklist;
@@ -12,42 +13,55 @@ interface ChecklistCardProps {
 
 export function ChecklistCard({ checklist, category, index = 0 }: ChecklistCardProps) {
   const { lang } = useLanguage();
+  useProgressVersion();
   const href = `/${checklist.category}/${checklist.slug}`;
   const tags = getChecklistTags(checklist.category, checklist.slug);
-
-  const handleClick = () => {
-    navigateTo(href);
-  };
+  const progress = getChecklistProgress(checklist.category, checklist.slug, checklist.items.length);
 
   return (
-    <button
-      onClick={handleClick}
-      style={{ animationDelay: `${Math.min(index * 30, 300)}ms` }}
-      className="group relative flex items-center gap-4 w-full rounded-2xl bg-white p-4 sm:p-5 text-left border border-[#e8e2d8] shadow-[0_2px_8px_rgba(35,28,22,0.03)] transition-all duration-200 hover:shadow-[0_8px_20px_rgba(35,28,22,0.08)] hover:-translate-y-0.5 hover:border-[#c8beaf] animate-fade-in-up opacity-0"
+    <a
+      href={`#${href}`}
+      style={{ animationDelay: `${Math.min(index * 25, 250)}ms` }}
+      className="group animate-fade-in-up flex w-full items-center gap-4 sm:gap-5 rounded-lg border border-line bg-surface p-6 sm:p-7 shadow-[0_2px_10px_rgb(24_29_26_/_0.05)] transition-colors duration-150 hover:border-line-strong hover:bg-surface-muted/40"
     >
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f2ece2] text-[#382d25] transition-colors group-hover:bg-[#241d18] group-hover:text-[#fdfcf9]">
-        <Icon name={checklist.icon} size={20} strokeWidth={1.75} />
-      </div>
-      <div className="min-w-0 flex-1">
-        <h3 className="text-[15.5px] sm:text-[16px] font-semibold text-[#241d18] leading-snug tracking-tight truncate">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-accent/30 bg-accent-soft text-accent-ink transition-colors group-hover:bg-accent group-hover:text-accent-fg group-hover:border-accent">
+        <Icon name={checklist.icon} size={26} strokeWidth={1.9} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-lg sm:text-xl font-extrabold leading-snug text-accent decoration-accent decoration-2 underline-offset-4 group-hover:underline">
           {checklist.title}
-        </h3>
-        <div className="flex items-center gap-2 flex-wrap mt-1">
+        </span>
+        <span className="mt-2.5 flex flex-wrap items-center gap-2.5">
           {category && (
-            <span className="text-[12.5px] text-[#8c7d71] truncate">
-              {category.name}
-            </span>
+            <span className="truncate text-sm sm:text-base font-medium text-fg-soft">{category.name}</span>
           )}
           {tags.slice(0, 1).map((tag) => (
             <span
               key={tag.id}
-              className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-md border ${tag.color}`}
+              className="rounded-md border border-accent/30 bg-surface px-2.5 py-0.5 text-sm font-semibold text-accent-ink"
             >
               {tag.name[lang]}
             </span>
           ))}
-        </div>
-      </div>
-    </button>
+          {progress.done > 0 && (
+            <span
+              className={cn(
+                "audit-num rounded-md border px-2.5 py-0.5 text-sm font-bold",
+                progress.status === "completed"
+                  ? "border-success-fg/35 bg-success-bg text-success-fg"
+                  : "border-accent/40 bg-accent-soft text-accent-ink",
+              )}
+            >
+              {progress.done}/{progress.total}
+            </span>
+          )}
+        </span>
+      </span>
+      <Icon
+        name="ArrowRight"
+        size={20}
+        className="shrink-0 text-accent-ink transition-transform group-hover:translate-x-1"
+      />
+    </a>
   );
 }
